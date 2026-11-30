@@ -5,14 +5,14 @@
 TITULO: Manual Cileo
 LEDE: Guía de uso de Cileo: inmuebles, contratos, cobranza, facturación (CFDI) y PLD. Cada sección explica, en pocos pasos, qué hace cada pantalla y cómo se usa.
 TAGS: Capturas reales | Datos ficticios | app.cileo.io
-ACTUALIZADO: 23 de noviembre de 2026
+ACTUALIZADO: 30 de noviembre de 2026
 
 NAV: intro | Introducción | introducción inicio empezar
 
 NAVGRUPO: Operación
 NAV: dashboard | Dashboard | dashboard panorama kpis indicadores
 NAV: inmuebles | Inmuebles | inmuebles propiedades localidades vistas columnas imagen foto
-NAV: contratos | Contratos | contratos arrendamiento extender prórroga vigencia nombre comercial por vencer 180 120 días
+NAV: contratos | Contratos | contratos arrendamiento extender prórroga vigencia nombre comercial por vencer 180 120 días generar borradores
 NAV: incrementos | Incrementos e INPC | incremento renta mantenimiento inpc variación histórico | sub
 NAV: alta-contrato | Alta de contrato | alta contrato asistente pasos nuevo borrador | sub
 NAV: concepto-factura | Concepto de la factura | concepto fijo personalizado plantilla variables periodo inmueble localidades prediales dirección tipo de cambio prefijo sufijo | sub
@@ -26,7 +26,7 @@ NAV: pago-varios-cobros | Pago a varios cobros | registrar pago varios cobros ma
 NAV: filtros | Panel de filtros | filtros panel dinámicos fecha inmueble propietario | sub
 
 NAVGRUPO: Facturación
-NAV: facturacion | Facturación (CFDI) | facturación cfdi factura timbrado borrador xml
+NAV: facturacion | Facturación (CFDI) | facturación cfdi factura timbrado borrador generar borradores automático xml
 NAV: complementos | Complementos de pago | complemento de pago ppd pue parcialidades ver complemento único | sub
 NAV: cancelaciones | Cancelaciones y SAT | cancelar cancelación motivo sat rechazo marcar como vigente revertir | sub
 NAV: notas-credito | Notas de crédito | nota de crédito cancelar sustituir canceladas | sub
@@ -35,7 +35,7 @@ NAV: sustitucion-pago | Sustituir un pago | sustituir pago complemento de pago s
 
 NAVGRUPO: Cumplimiento y análisis
 NAV: pld | PLD / Cumplimiento | pld lavado dinero cumplimiento uma antilavado analizar contratos avisos cancelar reporte instrumento monetario
-NAV: reportes | Reportes | reportes estado de cuenta morosidad fiscales pdf ahorro de tinta movimientos del período stacking plan rent roll ocupación fecha de corte
+NAV: reportes | Reportes | reportes estado de cuenta período consolidado por contrato morosidad fiscales pdf ahorro de tinta movimientos del período stacking plan rent roll ocupación fecha de corte
 
 NAVGRUPO: Directorio y administración
 NAV: contactos | Contactos | contactos inquilinos propietarios vistas columnas
@@ -134,6 +134,7 @@ LISTA:
 - **Plazo:** determinado o indefinido (sin fecha de fin). Los dos generan cobros con normalidad.
 - **Periodicidad de la renta:** Mensual, Bimestral, Trimestral, Cuatrimestral, Semestral o Anual.
 - **Concepto de la factura:** en el paso **Monto e impuestos** eliges cómo se arma el concepto de la renta: **Concepto personalizado** (la opción que viene marcada en contratos nuevos) o **Concepto fijo**. Ver [Concepto de la factura](#concepto-factura).
+- **Generar borradores:** también en el paso **Monto e impuestos** eliges **Automático** o **Manual**. En Automático, Cileo crea un **borrador de factura** cada vez que se emite un cobro de ese contrato. Los borradores **no se timbran solos**: los revisas y los timbras tú. La opción elegida se ve en Verifica los datos y en el detalle del contrato.
 - **Mantenimiento** es un paso opcional, con su propio concepto y periodicidad.
 - **Borrador:** puedes guardar el contrato incompleto y, cuando esté listo, usar **Confirmar contrato** para activarlo. Un borrador se puede guardar aunque el propietario todavía no tenga datos fiscales.
 
@@ -350,7 +351,7 @@ H2: Reportes
 INTRO: Reportes para análisis y revisión contable. Se filtran con el mismo panel de filtros del resto del sistema.
 SHOT: 12-seccion-de-reportes.webp | Sección de Reportes | app.cileo.io/reports
 LISTA:
-- **Estado de cuenta:** cobros, pagos y saldos de un inquilino, contrato o propietario en un periodo.
+- **Estado de cuenta:** cobros, pagos y saldos de un inquilino, contrato o propietario en un periodo. Al generarlo eliges el inquilino, el tipo (**Consolidado** o **Por contrato**) y, si quieres, un **Período de inicio** y un **Período final** por año y mes. Sin período sale todo el historial; con solo el año, el año completo; con año y mes, ese mes. El período no puede terminar después del mes en curso. También se puede generar para un contrato que no tiene activa la generación automática de cobros: Cileo te avisa que pueden faltar cobros, así que genera antes los que correspondan hasta la fecha.
 - **Cobranza y morosidad:** incluye la sección **Movimientos del período**, con cada cobro emitido y cada pago recibido en el periodo (fecha, inmueble, inquilino, contrato y monto).
 - **Estatus de contratos.**
 - **Fiscales de propietario.**
@@ -635,6 +636,7 @@ FCAT: Facturación, cancelaciones y notas de crédito
 PREGUNTA: ¿Qué necesito para facturar? | Tener capturados tus datos fiscales (RFC, régimen y certificados) en Administración y luego Datos Fiscales. Sin certificados no se pueden timbrar facturas.
 PREGUNTA: ¿Puedo guardar mis datos fiscales sin los certificados (CSD)? | Sí, y completarlos después. Para timbrar facturas sí se necesitan.
 PREGUNTA: ¿Qué es un borrador de factura? | Una versión preliminar que te permite revisar la factura antes de emitirla en definitiva, es decir antes de timbrarla.
+PREGUNTA: ¿Cileo puede crear los borradores de factura solo? | Sí. En el contrato, en el paso Monto e impuestos, pon Generar borradores en Automático: se crea un borrador cada vez que se emite un cobro de ese contrato. Los borradores no se timbran solos; tú los revisas y los timbras.
 PREGUNTA: ¿Puedo descargar el XML de mis facturas? | Sí. Las facturas emitidas pueden descargarse en XML y PDF para tu resguardo y contabilidad.
 PREGUNTA: ¿Cómo se emiten las facturas en Cileo? | Se generan ligadas a los cobros y a su periodo, de modo que lo facturado corresponde con lo cobrado según el contrato.
 PREGUNTA: ¿Puedo enviar copia de las facturas por correo? | Sí. En Datos Fiscales existe la opción Enviar copia de facturas por correo, con correos adicionales.
@@ -664,6 +666,7 @@ FCAT: Reportes y Dashboard
 PREGUNTA: ¿Qué muestra el Dashboard? | Los indicadores clave de tu operación: ingresos del periodo, cobranza contra esperado, morosidad, días de atraso, ocupación, contratos por vencer y cumplimiento PLD, entre otros.
 PREGUNTA: ¿Qué es la morosidad? | La proporción del saldo pendiente frente a lo facturado; refleja el nivel de cartera vencida de tu operación.
 PREGUNTA: ¿Qué reportes puedo obtener? | Estado de cuenta, Cobranza y morosidad, Estatus de contratos, Fiscales de propietario y Stacking plan y rent roll. El de Cobranza y morosidad incluye los Movimientos del período: cada cobro emitido y cada pago recibido.
+PREGUNTA: ¿Puedo sacar el estado de cuenta de un solo mes o de un año? | Sí. Al generarlo usa Período de inicio y Período final (opcionales) por año y mes. Sin período sale todo el historial; con solo el año, el año completo; con año y mes, ese mes. No puede terminar después del mes en curso.
 PREGUNTA: ¿Qué es el reporte Stacking plan y rent roll? | Un PDF por inmueble, a una fecha de corte, con el plano de ocupación por nivel y la relación de rentas por contrato: localidades, ocupación, superficie y renta mensual en MXN. Se genera en Reportes, en su pestaña, con Generar reporte.
 PREGUNTA: ¿Puedo imprimir los reportes gastando menos tinta? | Sí. Al generar el reporte activa Ahorro de tinta: el PDF sale con menos color y sin fondos decorativos.
 PREGUNTA: ¿Puedo exportar la información de cobranza? | Sí. Desde Cobranza puedes Descargar CSV, que incluye los totales fiscales, y Descargar CFDIs.

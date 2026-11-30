@@ -28,7 +28,7 @@
       <div class="g-label">Operación</div>
       <a href="#dashboard" data-t="dashboard panorama kpis indicadores">Dashboard</a>
       <a href="#inmuebles" data-t="inmuebles propiedades localidades vistas columnas imagen foto">Inmuebles</a>
-      <a href="#contratos" data-t="contratos arrendamiento extender prórroga vigencia nombre comercial por vencer 180 120 días">Contratos</a>
+      <a href="#contratos" data-t="contratos arrendamiento extender prórroga vigencia nombre comercial por vencer 180 120 días generar borradores">Contratos</a>
       <a href="#incrementos" class="sub" data-t="incremento renta mantenimiento inpc variación histórico">Incrementos e INPC</a>
       <a href="#alta-contrato" class="sub" data-t="alta contrato asistente pasos nuevo borrador">Alta de contrato</a>
       <a href="#concepto-factura" class="sub" data-t="concepto fijo personalizado plantilla variables periodo inmueble localidades prediales dirección tipo de cambio prefijo sufijo">Concepto de la factura</a>
@@ -43,7 +43,7 @@
     </div>
     <div class="sb-group">
       <div class="g-label">Facturación</div>
-      <a href="#facturacion" data-t="facturación cfdi factura timbrado borrador xml">Facturación (CFDI)</a>
+      <a href="#facturacion" data-t="facturación cfdi factura timbrado borrador generar borradores automático xml">Facturación (CFDI)</a>
       <a href="#complementos" class="sub" data-t="complemento de pago ppd pue parcialidades ver complemento único">Complementos de pago</a>
       <a href="#cancelaciones" class="sub" data-t="cancelar cancelación motivo sat rechazo marcar como vigente revertir">Cancelaciones y SAT</a>
       <a href="#notas-credito" class="sub" data-t="nota de crédito cancelar sustituir canceladas">Notas de crédito</a>
@@ -53,7 +53,7 @@
     <div class="sb-group">
       <div class="g-label">Cumplimiento y análisis</div>
       <a href="#pld" data-t="pld lavado dinero cumplimiento uma antilavado analizar contratos avisos cancelar reporte instrumento monetario">PLD / Cumplimiento</a>
-      <a href="#reportes" data-t="reportes estado de cuenta morosidad fiscales pdf ahorro de tinta movimientos del período stacking plan rent roll ocupación fecha de corte">Reportes</a>
+      <a href="#reportes" data-t="reportes estado de cuenta período consolidado por contrato morosidad fiscales pdf ahorro de tinta movimientos del período stacking plan rent roll ocupación fecha de corte">Reportes</a>
     </div>
     <div class="sb-group">
       <div class="g-label">Directorio y administración</div>
@@ -87,7 +87,7 @@
   <h1>Manual Cileo</h1>
   <p class="lede">Guía de uso de Cileo: inmuebles, contratos, cobranza, facturación (CFDI) y PLD. Cada sección explica, en pocos pasos, qué hace cada pantalla y cómo se usa.</p>
   <div class="meta"><span class="tag">Capturas reales</span><span class="tag">Datos ficticios</span><span class="tag">app.cileo.io</span></div>
-  <p class="cap">Actualizado: 23 de noviembre de 2026</p>
+  <p class="cap">Actualizado: 30 de noviembre de 2026</p>
   <section id="intro" class="top">
     <p class="kicker">Empezar aquí</p>
     <h2>Introducción</h2>
@@ -181,6 +181,7 @@
       <li><b>Plazo:</b> determinado o indefinido (sin fecha de fin). Los dos generan cobros con normalidad.</li>
       <li><b>Periodicidad de la renta:</b> Mensual, Bimestral, Trimestral, Cuatrimestral, Semestral o Anual.</li>
       <li><b>Concepto de la factura:</b> en el paso <b>Monto e impuestos</b> eliges cómo se arma el concepto de la renta: <b>Concepto personalizado</b> (la opción que viene marcada en contratos nuevos) o <b>Concepto fijo</b>. Ver <a href="#concepto-factura">Concepto de la factura</a>.</li>
+      <li><b>Generar borradores:</b> también en el paso <b>Monto e impuestos</b> eliges <b>Automático</b> o <b>Manual</b>. En Automático, Cileo crea un <b>borrador de factura</b> cada vez que se emite un cobro de ese contrato. Los borradores <b>no se timbran solos</b>: los revisas y los timbras tú. La opción elegida se ve en Verifica los datos y en el detalle del contrato.</li>
       <li><b>Mantenimiento</b> es un paso opcional, con su propio concepto y periodicidad.</li>
       <li><b>Borrador:</b> puedes guardar el contrato incompleto y, cuando esté listo, usar <b>Confirmar contrato</b> para activarlo. Un borrador se puede guardar aunque el propietario todavía no tenga datos fiscales.</li>
     </ul>
@@ -399,7 +400,7 @@
     <p class="intro">Reportes para análisis y revisión contable. Se filtran con el mismo panel de filtros del resto del sistema.</p>
     <figure class="shot"><div class="bar"><span class="cdot r"></span><span class="cdot y"></span><span class="cdot g"></span><span class="urlbar">app.cileo.io/reports</span></div><div class="imgwrap"><img src="../assets/img/manual/12-seccion-de-reportes.webp" alt="Sección de Reportes" loading="lazy" decoding="async"></div></figure>
     <ul>
-      <li><b>Estado de cuenta:</b> cobros, pagos y saldos de un inquilino, contrato o propietario en un periodo.</li>
+      <li><b>Estado de cuenta:</b> cobros, pagos y saldos de un inquilino, contrato o propietario en un periodo. Al generarlo eliges el inquilino, el tipo (<b>Consolidado</b> o <b>Por contrato</b>) y, si quieres, un <b>Período de inicio</b> y un <b>Período final</b> por año y mes. Sin período sale todo el historial; con solo el año, el año completo; con año y mes, ese mes. El período no puede terminar después del mes en curso. También se puede generar para un contrato que no tiene activa la generación automática de cobros: Cileo te avisa que pueden faltar cobros, así que genera antes los que correspondan hasta la fecha.</li>
       <li><b>Cobranza y morosidad:</b> incluye la sección <b>Movimientos del período</b>, con cada cobro emitido y cada pago recibido en el periodo (fecha, inmueble, inquilino, contrato y monto).</li>
       <li><b>Estatus de contratos.</b></li>
       <li><b>Fiscales de propietario.</b></li>
@@ -692,6 +693,7 @@
     <details><summary>¿Qué necesito para facturar?</summary><div class="ans">Tener capturados tus datos fiscales (RFC, régimen y certificados) en Administración y luego Datos Fiscales. Sin certificados no se pueden timbrar facturas.</div></details>
     <details><summary>¿Puedo guardar mis datos fiscales sin los certificados (CSD)?</summary><div class="ans">Sí, y completarlos después. Para timbrar facturas sí se necesitan.</div></details>
     <details><summary>¿Qué es un borrador de factura?</summary><div class="ans">Una versión preliminar que te permite revisar la factura antes de emitirla en definitiva, es decir antes de timbrarla.</div></details>
+    <details><summary>¿Cileo puede crear los borradores de factura solo?</summary><div class="ans">Sí. En el contrato, en el paso Monto e impuestos, pon Generar borradores en Automático: se crea un borrador cada vez que se emite un cobro de ese contrato. Los borradores no se timbran solos; tú los revisas y los timbras.</div></details>
     <details><summary>¿Puedo descargar el XML de mis facturas?</summary><div class="ans">Sí. Las facturas emitidas pueden descargarse en XML y PDF para tu resguardo y contabilidad.</div></details>
     <details><summary>¿Cómo se emiten las facturas en Cileo?</summary><div class="ans">Se generan ligadas a los cobros y a su periodo, de modo que lo facturado corresponde con lo cobrado según el contrato.</div></details>
     <details><summary>¿Puedo enviar copia de las facturas por correo?</summary><div class="ans">Sí. En Datos Fiscales existe la opción Enviar copia de facturas por correo, con correos adicionales.</div></details>
@@ -721,6 +723,7 @@
     <details><summary>¿Qué muestra el Dashboard?</summary><div class="ans">Los indicadores clave de tu operación: ingresos del periodo, cobranza contra esperado, morosidad, días de atraso, ocupación, contratos por vencer y cumplimiento PLD, entre otros.</div></details>
     <details><summary>¿Qué es la morosidad?</summary><div class="ans">La proporción del saldo pendiente frente a lo facturado; refleja el nivel de cartera vencida de tu operación.</div></details>
     <details><summary>¿Qué reportes puedo obtener?</summary><div class="ans">Estado de cuenta, Cobranza y morosidad, Estatus de contratos, Fiscales de propietario y Stacking plan y rent roll. El de Cobranza y morosidad incluye los Movimientos del período: cada cobro emitido y cada pago recibido.</div></details>
+    <details><summary>¿Puedo sacar el estado de cuenta de un solo mes o de un año?</summary><div class="ans">Sí. Al generarlo usa Período de inicio y Período final (opcionales) por año y mes. Sin período sale todo el historial; con solo el año, el año completo; con año y mes, ese mes. No puede terminar después del mes en curso.</div></details>
     <details><summary>¿Qué es el reporte Stacking plan y rent roll?</summary><div class="ans">Un PDF por inmueble, a una fecha de corte, con el plano de ocupación por nivel y la relación de rentas por contrato: localidades, ocupación, superficie y renta mensual en MXN. Se genera en Reportes, en su pestaña, con Generar reporte.</div></details>
     <details><summary>¿Puedo imprimir los reportes gastando menos tinta?</summary><div class="ans">Sí. Al generar el reporte activa Ahorro de tinta: el PDF sale con menos color y sin fondos decorativos.</div></details>
     <details><summary>¿Puedo exportar la información de cobranza?</summary><div class="ans">Sí. Desde Cobranza puedes Descargar CSV, que incluye los totales fiscales, y Descargar CFDIs.</div></details>
