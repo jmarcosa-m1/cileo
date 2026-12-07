@@ -5,19 +5,20 @@
 TITULO: Manual Cileo
 LEDE: Guía de uso de Cileo: inmuebles, contratos, cobranza, facturación (CFDI) y PLD. Cada sección explica, en pocos pasos, qué hace cada pantalla y cómo se usa.
 TAGS: Capturas reales | Datos ficticios | app.cileo.io
-ACTUALIZADO: 30 de noviembre de 2026
+ACTUALIZADO: 7 de diciembre de 2026
 
 NAV: intro | Introducción | introducción inicio empezar
 
 NAVGRUPO: Operación
 NAV: dashboard | Dashboard | dashboard panorama kpis indicadores
 NAV: inmuebles | Inmuebles | inmuebles propiedades localidades vistas columnas imagen foto
-NAV: contratos | Contratos | contratos arrendamiento extender prórroga vigencia nombre comercial por vencer 180 120 días generar borradores
+NAV: contratos | Contratos | contratos arrendamiento extender prórroga vigencia nombre comercial por vencer 180 120 días generar borradores opciones duplicar cobros automáticos
 NAV: incrementos | Incrementos e INPC | incremento renta mantenimiento inpc variación histórico | sub
 NAV: alta-contrato | Alta de contrato | alta contrato asistente pasos nuevo borrador | sub
 NAV: concepto-factura | Concepto de la factura | concepto fijo personalizado plantilla variables periodo inmueble localidades prediales dirección tipo de cambio prefijo sufijo | sub
 NAV: contratos-tabla | Tabla y vistas | tabla columnas vistas guardadas búsqueda preferencias ordenar descargar csv | sub
 NAV: contratos-documentos | Documentos del contrato | documentos adjuntar pdf contrato firmado ver documentos tabla | sub
+NAV: ciclo-contrato | Vencimiento, renovación y cierre | vencimiento renovar renovación finalizar cierre en negociación tiempo indefinido continuar cargo al vencimiento con renovación sin renovación ajustes pendientes contrato anterior siguiente estados | sub
 NAV: cobranza | Cobranza | cobranza cobros cartera estatus
 NAV: cobranza-tabla | Tabla de cobros y vistas | tabla cobros columnas vistas ordenar serie folio buscar descargar csv cfdi zip carpetas propietario filas por página 100 | sub
 NAV: cobranza-acciones | Acciones de un cobro | acciones pago nota de crédito recordatorio cancelar compartir borrador enviar cobro vencido detalle | sub
@@ -46,7 +47,7 @@ NAV: impuestos | Impuestos | impuestos iva retenciones reglas claves sat
 NAV: carga-masiva | Migración y carga masiva | migración carga masiva plantilla excel importar
 
 NAVGRUPO: Tu cuenta
-NAV: planes | Planes y precios | planes precios contratos activos prueba timbrado timbres facturas por mes
+NAV: planes | Planes y precios | planes precios contratos activos prueba timbrado timbres facturas por mes límite de contratos alcanzaste el límite
 NAV: suscripcion | Administrar suscripción | suscripción cambiar plan método de pago cancelar transferencia spei clabe orden de pago fecha de pago información fiscal datos fiscales cfdi factura de la suscripción | sub
 NAV: soporte | Soporte y contacto | soporte contacto ayuda whatsapp correo
 
@@ -120,9 +121,9 @@ H2: Contratos
 INTRO: El acuerdo de arrendamiento que conecta un inmueble, un inquilino y un propietario. Es el eje que alimenta la cobranza, la facturación y el PLD.
 SHOT: 05-lista-de-contratos.webp | Lista de Contratos | app.cileo.io/contracts
 CAP: Cada contrato con su inmueble, inquilino, vigencia y estatus.
-P: Desde el detalle del contrato puedes **Editar**, **Cancelar** (con confirmación), **Extender contrato**, agregar comentarios y generar un **Nuevo cobro**.
+P: En el detalle del contrato, el botón **Opciones** reúne sus acciones: **Editar contrato**, **Confirmar contrato** (si es borrador), **Duplicar contrato**, **Extender contrato**, **Renovar contrato**, **Finalizar contrato**, **Ver contrato siguiente**, **Ajustes pendientes** y **Cancelar contrato** (con confirmación). Cada una aparece solo cuando aplica al estado del contrato; Editar y Cancelar se ven desactivadas en un contrato finalizado o cancelado. Desde el detalle también agregas comentarios y generas un **Nuevo cobro**.
 P: **Nombre comercial.** Cada contrato puede llevar un **Nombre comercial** opcional, por ejemplo el nombre con el que opera el negocio del inquilino en esa localidad. Se captura en el paso Renta del asistente (o al editar el contrato) y aparece en el detalle del contrato, en el detalle del cobro y como columna en las tablas de Contratos y de Cobranza, donde puedes mostrarla u ocultarla desde preferencias.
-P: **Extender contrato.** Prolonga la vigencia de un contrato sin volver a capturarlo: eliges el tipo de plazo, la nueva fecha de terminación y, si cambia, la renta. La extensión empieza el día siguiente a la fecha de terminación actual, **aunque esa fecha ya haya pasado**, para que no quede un hueco entre el contrato y su extensión.
+P: **Extender contrato.** Continúa un contrato que ya venció, en estado **Finalizado** o **En negociación**, sin volver a capturarlo. Se crea un **contrato nuevo** que conserva la información actual y queda ligado al anterior: defines el **ID del contrato** (Cileo sugiere uno numerado, por ejemplo C-1_1, que puedes editar), la **Renta mensual**, el tipo de plazo y las fechas, y antes de crearlo revisas el **Detalle del contrato a crear**. La extensión empieza el día siguiente a la fecha de terminación actual, **aunque esa fecha ya haya pasado**, para que no quede un hueco. No conserva los meses de gracia del contrato anterior, y te pide confirmar los meses de gracia y el monto del depósito en garantía; si cambia la renta, **Usar sugerido** propone un depósito en la misma proporción. Un contrato se extiende o se renueva una sola vez: si otro contrato ya lo continúa, aparece **Ver contrato siguiente**. Ver [Vencimiento, renovación y cierre](#ciclo-contrato).
 
 H3: Alta de contrato (asistente) | alta-contrato
 P: En Contratos, el botón **Nuevo contrato** abre un asistente guiado. Estos son los pasos, en orden:
@@ -132,11 +133,15 @@ LISTA:
 - En el primer paso defines la **fecha de inicio**, el **tipo de plazo** y seleccionas el inmueble.
 - En el paso **Renta** puedes capturar el **Nombre comercial (opcional)** del contrato.
 - **Plazo:** determinado o indefinido (sin fecha de fin). Los dos generan cobros con normalidad.
+- **Continuar cargo al vencimiento:** en contratos con plazo determinado eliges **Con renovación** o **Sin renovación**. Con renovación, si el contrato vence sin extenderse, renovarse ni darse por terminado, sigue generando sus cobros mes a mes, con sus incrementos. Ver [Vencimiento, renovación y cierre](#ciclo-contrato).
+- **Renta variable:** el cálculo de renta variable solo aplica para rentas de tipo **Mixta**; en los demás tipos el campo aparece desactivado.
 - **Periodicidad de la renta:** Mensual, Bimestral, Trimestral, Cuatrimestral, Semestral o Anual.
 - **Concepto de la factura:** en el paso **Monto e impuestos** eliges cómo se arma el concepto de la renta: **Concepto personalizado** (la opción que viene marcada en contratos nuevos) o **Concepto fijo**. Ver [Concepto de la factura](#concepto-factura).
 - **Generar borradores:** también en el paso **Monto e impuestos** eliges **Automático** o **Manual**. En Automático, Cileo crea un **borrador de factura** cada vez que se emite un cobro de ese contrato. Los borradores **no se timbran solos**: los revisas y los timbras tú. La opción elegida se ve en Verifica los datos y en el detalle del contrato.
 - **Mantenimiento** es un paso opcional, con su propio concepto y periodicidad.
-- **Borrador:** puedes guardar el contrato incompleto y, cuando esté listo, usar **Confirmar contrato** para activarlo. Un borrador se puede guardar aunque el propietario todavía no tenga datos fiscales.
+- **Borrador:** con **Guardar como borrador**, disponible en cualquier paso, guardas el contrato incompleto. Un borrador se puede guardar aunque el propietario todavía no tenga datos fiscales. Para activarlo, en su detalle usa **Opciones → Confirmar contrato**: se confirma con la información que tiene guardada, sin recorrer el asistente. Si falta algo, por ejemplo los datos fiscales del propietario o una localidad que ya no está disponible, Cileo te dice qué es y te lleva a ese paso.
+- **Al editar** un contrato puedes moverte libremente entre los pasos y guardar desde cualquiera. Un borrador muestra su marca de borrador y su código arriba del asistente.
+- Si tu plan ya llegó a su límite de contratos, Cileo no te deja crear ni confirmar otro y te lo explica. Ver [Planes y precios](#planes).
 
 H3: Concepto de la factura (fijo o personalizado) | concepto-factura
 P: En el paso **Monto e impuestos** del asistente, arriba de los conceptos agregados, eliges el modo del concepto de la renta. Lo que definas ahí es el texto que llevan los cobros y las facturas de ese contrato, también los retroactivos.
@@ -147,10 +152,11 @@ LISTA:
 - En contratos en dólares, usa la variable [Tipo_de_cambio] para que la leyenda del tipo de cambio se incluya sola; no la escribas a mano.
 - Evita la palabra "mantenimiento" en el concepto de la renta: Cileo la usa para distinguir las cuotas de mantenimiento y podría clasificar mal la factura en PLD.
 - **Concepto fijo:** el concepto se arma solo con el **Prefijo del concepto**, el periodo de renta, las localidades y el **Sufijo del concepto** (opcional), que es el lugar para agregar, por ejemplo, la dirección del inmueble o una o varias cuentas prediales. Los contratos que ya existían conservan este modo hasta que lo cambies al editarlos.
+- Si editas las **localidades** de un contrato con concepto fijo, el concepto se actualiza con las localidades nuevas y la vista previa ya las muestra antes de guardar.
 - El concepto del **mantenimiento** se sigue capturando en su propio paso, con su prefijo y su sufijo.
 
 H3: Tabla de contratos y vistas | contratos-tabla
-P: La tabla muestra Contrato, Inmueble, Localidades, Propietario, Inquilino, Nombre comercial, fechas, Próximo incremento, Renta actual y Moneda, con paginación y búsqueda (también por localidad). Al hacer clic en el encabezado de una columna, la tabla se ordena por ella.
+P: La tabla muestra Contrato, Inmueble, Localidades, Propietario, Inquilino, Nombre comercial, fechas, Próximo incremento, Renta actual, Moneda y **Cobros automáticos**, con paginación y búsqueda (también por localidad). Al hacer clic en el encabezado de una columna, la tabla se ordena por ella. Las pestañas son **Activos**, **Por vencer**, **Pendientes**, **Borradores**, **Tiempo indefinido**, **Finalizados**, **Cancelados** y **Todos**.
 LISTA:
 - El botón de **preferencias** (ícono de ajustes, junto a los filtros; al pasar el cursor dice **Preferencias: vistas y columnas**) abre un panel con dos pestañas: **Vistas** y **Columnas**.
 - En **Columnas** eliges cuáles ver, las reordenas (arrastrando o con las flechas) y ajustas su ancho. Si la pantalla no alcanza para todas, algunas se marcan como **oculta por ancho** y puedes mostrarlas desde ahí.
@@ -160,10 +166,26 @@ LISTA:
 - Al buscar, los contadores de las pestañas siguen mostrando los totales generales.
 - La pestaña **Por vencer** cuenta los contratos que terminan en los próximos **180 días** y, dentro de ella, filtras por **180, 120, 60, 30 o 15 días**. Al pasar el cursor por el aviso de la pestaña ves cuántos vencen en 15 días.
 - La columna **Documentos** tiene el botón **Ver documentos**, que abre los documentos del contrato sin entrar a su detalle; si el contrato no tiene documentos, el botón aparece desactivado.
+- La columna **Cobros automáticos** dice si el contrato genera sus cobros solo (**Activado**) o no (**Desactivado**). Desde su encabezado filtras por cualquiera de los dos, por ejemplo para encontrar los contratos que no generan cobros automáticos.
 
 H3: Documentos del contrato | contratos-documentos
 P: Al crear o editar un contrato puedes **adjuntar documentos**: archivos PDF, JPG, PNG, DOC o DOCX de hasta 20 MB cada uno, con nombre y fechas de emisión y vencimiento opcionales. Es donde se guarda, por ejemplo, el contrato firmado.
 P: Desde el detalle del contrato tienes **Ver documentos**, con vista previa y descarga, y **Editar documentos**. También puedes abrirlos desde la tabla de contratos, en la columna **Documentos**.
+
+H3: Vencimiento, renovación y cierre | ciclo-contrato
+P: **Estados de un contrato.** **Borrador** (guardado sin confirmar), **Pendiente** (confirmado, su fecha de inicio todavía no llega), **Activo**, **En negociación**, **Finalizado** y **Cancelado**. Cileo los cambia solo: un contrato Pendiente pasa a Activo cuando llega su fecha de inicio y, al pasar su fecha de terminación, pasa a **Finalizado** o, si tiene activada la opción Continuar cargo al vencimiento, a **En negociación**. El estado se ve en el detalle del contrato.
+P: **Continuar cargo al vencimiento.** Es la opción **Con renovación** o **Sin renovación** del asistente, solo para contratos con fecha de terminación. Con renovación, si el contrato vence sin extenderse, renovarse ni darse por terminado, **sigue generando sus cobros mes a mes, con sus incrementos, por tiempo indefinido**: queda En negociación y lo encuentras en la pestaña **Tiempo indefinido** de Contratos. La opción se ve en el detalle del contrato. No puedes activarla si alguna de sus localidades ya está asignada a un contrato futuro, ni desactivarla en un contrato que ya está en negociación.
+P: Un contrato **En negociación** se resuelve desde **Opciones** de una de tres formas:
+LISTA:
+- **Renovar contrato:** abre el asistente con todas las cláusulas del contrato anterior ya llenas para que las ajustes, por ejemplo la renta o el plazo. El inmueble, las localidades y el inquilino no cambian. El contrato nuevo empieza después del anterior, sin meses de gracia, con un código sugerido y numerado (C-1_1, luego C-1_2) que puedes editar. Al terminar usas **Renovar contrato** (o **Confirmar renovación** si la guardaste como borrador) y Cileo te pide confirmar los meses de gracia y el depósito en garantía, con **Usar sugerido** si cambió la renta.
+- **Extender contrato:** crea la extensión ligada al contrato anterior. Ver [Contratos](#contratos).
+- **Finalizar contrato:** eliges la **Fecha de cierre**, que no puede ser anterior a la fecha de terminación del contrato ni posterior a hoy. Si ya se emitieron cobros después de esa fecha, Cileo te los enlista antes de confirmar.
+P: El contrato anterior y el nuevo quedan ligados: en el detalle ves **Contrato anterior** y **Contrato siguiente**. Un contrato en negociación no se duplica: se renueva o se extiende. Si un contrato tiene un borrador de extensión o renovación, elimina ese borrador antes de cancelar el contrato.
+P: **Ajustes pendientes.** Cuando una extensión, una renovación o el cierre dejan cobros ya emitidos cuyo monto no coincide con la renta vigente para los días que cubren, esos cobros aparecen en **Opciones → Ajustes pendientes**, con un punto rojo en la opción y un aviso en el detalle mientras haya pendientes. La tabla muestra el folio (o Sin timbrar), el **Periodo de renta**, los **Días traslapados**, el **Nuevo monto** y la **Diferencia**, sin impuestos y prorrateados por los días traslapados. Nada se emite solo: cada acción abre el flujo con el monto sugerido.
+LISTA:
+- Si la renta vigente es mayor: **Crear cobro de ajuste**.
+- Si es menor: **Crear nota de crédito** cuando el cobro ya está timbrado, o **Editar cobro** si todavía no.
+- **No ajustar** deja el cobro como está; puedes **Reabrir** el ajuste después.
 
 H3: Incrementos e INPC | incrementos
 P: Desde el menú de un contrato en la tabla, **Histórico de incrementos** muestra los incrementos de renta o de mantenimiento aplicados y permite agregar uno nuevo. También se agrega al confirmar un cobro que quedó **Pendiente de confirmación** por un incremento.
@@ -199,8 +221,8 @@ LISTA:
 P: **Pendiente de envío por periodo.** Al abrir esa pestaña verás los cobros con fecha de envío en el **mes actual y el siguiente**. Puedes cambiar las fechas desde el panel de filtros; **Restablecer filtros** regresa a ese periodo.
 NOTA: **Vencido no es una pestaña.** Un cobro está vencido cuando pasó su fecha de pago y conserva saldo pendiente; eso se refleja en la cartera vencida y en la morosidad.
 P: En las pestañas Todos, Enviado, Pagado y Cancelado hay un **selector por tipo de comprobante**: Facturas, Complementos de pago y Notas de crédito, cada uno con sus propias columnas. Si hay cobros con cancelación rechazada, la pestaña Cancelado muestra un aviso para que los atiendas.
-NOTA: **¿Cuándo un cobro queda Pendiente de confirmación?** Cuando hace falta confirmar un dato antes de enviarlo: tipo de cambio por definir (cobros en dólares), cuenta de depósito pendiente, un incremento de renta o de mantenimiento (por INPC o por una variación de monto), o un tipo de renta mixto. Estos cobros muestran la acción **Confirmar y enviar**. Antes se llamaba Bloqueado por confirmación.
-P: **Multi-moneda.** Los cobros pueden ser en pesos o en dólares, con el tipo de cambio del DOF registrado. Si el pago llega en una moneda distinta a la de la factura, al registrarlo capturas el tipo de cambio y lo puedes editar; el complemento de pago se emite con esa equivalencia. Los pagos cancelados ya no cuentan en el Dashboard, en PLD ni en los reportes.
+NOTA: **¿Cuándo un cobro queda Pendiente de confirmación?** Cuando hace falta confirmar un dato antes de enviarlo: tipo de cambio por definir (cobros en dólares), cuenta de depósito pendiente, un incremento de renta o de mantenimiento (por INPC o por una variación de monto), o un tipo de renta mixto. Estos cobros muestran la acción **Confirmar y enviar**, y la columna **Motivo de confirmación** de la tabla te dice qué falta: **Incremento de Renta**, **Incremento de Mantenimiento**, **Renta Mixta** o **Tipo de Cambio**. Antes se llamaba Bloqueado por confirmación.
+P: **Multi-moneda.** Los cobros pueden ser en pesos o en dólares, con el tipo de cambio del DOF registrado. Al confirmar el tipo de cambio de un cobro en dólares eliges la **Fecha del tipo de cambio** y ves los **Tipos de cambio cercanos**; si no hay tipo de cambio publicado para esa fecha, Cileo te lo indica, y el concepto se actualiza con el tipo de cambio que elijas. Si el pago llega en una moneda distinta a la de la factura, al registrarlo capturas el tipo de cambio y lo puedes editar; el complemento de pago se emite con esa equivalencia. Los pagos cancelados ya no cuentan en el Dashboard, en PLD ni en los reportes.
 
 H3: Tabla de cobros y vistas | cobranza-tabla
 P: La tabla de cobros muestra Cobro, Inquilino · Contrato, Nombre comercial, Inmueble · Localidades, Propietario, Estado, Fechas, Conceptos, Tipo, CFDIs, **Serie · Folio** de la factura principal (en una sola columna), Sin impuestos y Total. Al hacer clic en el encabezado se ordena por Inquilino · Contrato, Inmueble, Propietario, Fechas o Serie · Folio. El buscador encuentra un cobro también por el **folio de su factura**.
@@ -434,6 +456,7 @@ LISTA:
 - Con la **contratación anual** ahorras 15% frente al mensual; se factura una vez al año y la tabla muestra el equivalente mensual.
 - La **prueba de 30 días sin costo** aplica solo en En crecimiento y Profesional, una sola vez por cuenta. Básico no tiene prueba.
 - En Corporativa, el precio y el volumen de facturación se definen con un asesor.
+- Si llegas al **límite de contratos** de tu plan, Cileo te avisa al crear o confirmar un contrato: **Alcanzaste el límite de contratos de tu plan**. Para seguir, actualiza tu plan, o finaliza o cancela un contrato.
 P: **Para qué perfil es cada plan.** Básico, para propietarios independientes, rentas individuales y primeras inversiones. En crecimiento, para habitacional, locales y carteras pequeñas. Profesional, para edificios, retail, uso mixto y administración profesional. Corporativa, para fondos, corporativos y portafolios multiciudad.
 
 H3: Administrar tu suscripción | suscripcion
@@ -511,8 +534,12 @@ TERMINO: Concepto personalizado -> Concepto de la factura | Modo del concepto de
 TERMINO: Sufijo del concepto -> Concepto de la factura | En el modo de concepto fijo, texto opcional que se agrega al final del concepto del cobro y de la factura; sirve, por ejemplo, para incluir la dirección del inmueble o las cuentas prediales.
 TERMINO: Borrador de contrato -> Alta de contrato | Contrato guardado a medias, que se activa después con Confirmar contrato. Puede guardarse aunque el propietario aún no tenga datos fiscales.
 TERMINO: Contrato por vencer -> Dashboard | Contrato cuya fecha de término se aproxima, para dar seguimiento a su renovación.
-TERMINO: Renovación -> Dashboard | Extensión o recontratación de un arrendamiento que está por terminar.
-TERMINO: Extender contrato -> Contratos | Prolongar la vigencia de un contrato desde su detalle, con nuevo plazo y fecha de terminación. La extensión empieza el día siguiente al término actual, aunque ya haya pasado.
+TERMINO: Renovación -> Vencimiento, renovación y cierre | Contrato nuevo que continúa a uno En negociación con Renovar contrato: conserva inmueble, localidades e inquilino y te deja ajustar las demás cláusulas.
+TERMINO: Extender contrato -> Contratos | Crear, desde un contrato Finalizado o En negociación, un contrato nuevo ligado que lo continúa, con nuevo plazo, fechas y, si cambia, renta. Empieza el día siguiente al término actual, aunque ya haya pasado.
+TERMINO: En negociación -> Vencimiento, renovación y cierre | Estado de un contrato que venció con Continuar cargo al vencimiento activado: sigue generando sus cobros mes a mes hasta que se renueva, se extiende o se finaliza. Aparece en la pestaña Tiempo indefinido.
+TERMINO: Continuar cargo al vencimiento -> Vencimiento, renovación y cierre | Opción del contrato (Con renovación o Sin renovación) que decide si, al vencer, pasa a En negociación y sigue cobrando, o queda Finalizado.
+TERMINO: Finalizar contrato -> Vencimiento, renovación y cierre | Cerrar un contrato En negociación en una Fecha de cierre que no puede ser anterior a su fecha de terminación ni posterior a hoy.
+TERMINO: Ajustes pendientes -> Vencimiento, renovación y cierre | Cobros ya emitidos cuyo monto no coincide con la renta vigente tras una extensión, una renovación o un cierre. Se resuelven con un cobro de ajuste, una nota de crédito, editando el cobro o con No ajustar.
 TERMINO: Nombre comercial (contrato) -> Contratos | Nombre opcional del contrato, por ejemplo el del negocio del inquilino en esa localidad. Aparece en el detalle del contrato y del cobro y en las tablas de Contratos y Cobranza.
 TERMINO: Mantenimiento | Concepto asociado al contrato para cubrir gastos de conservación del inmueble, que puede cobrarse junto con la renta.
 TERMINO: Vista (de tabla) -> Tabla y vistas | Combinación guardada de columnas, orden y filas por página. Existe en las tablas de contratos, cobros, complementos, notas de crédito, inmuebles, contactos y las de Administración. Se administra desde el botón de preferencias de la tabla. Cada usuario tiene las suyas.
@@ -522,7 +549,7 @@ TERMINO: Cobro | Cargo generado a un inquilino por un periodo o concepto (renta,
 TERMINO: Concepto | Cada línea que compone un cobro o una factura (renta, mantenimiento, depósito u otro), con su cantidad y precio.
 TERMINO: Estatus de cobro -> Cobranza | Situación de un cobro: Pendiente de envío, Pendiente de confirmación, Enviado, Parcialmente pagado, Pagado, Retroactivo, Cancelado, Cancelación pendiente o Cancelación no aprobada.
 TERMINO: Vencido -> Cobranza | Cobro cuya fecha de pago ya pasó y conserva saldo pendiente. No es una pestaña: se refleja en la cartera vencida y en la morosidad.
-TERMINO: Pendiente de confirmación -> Cobranza | Cobro que necesita que confirmes un dato antes de enviarse: tipo de cambio, cuenta de depósito, un incremento o un tipo de renta mixto. Antes se llamaba Bloqueado por confirmación.
+TERMINO: Pendiente de confirmación -> Cobranza | Cobro que necesita que confirmes un dato antes de enviarse: tipo de cambio, cuenta de depósito, un incremento o un tipo de renta mixto. La columna Motivo de confirmación dice cuál. Antes se llamaba Bloqueado por confirmación.
 TERMINO: Pago parcial | Abono que cubre solo una parte del monto de un cobro; el resto queda como saldo pendiente.
 TERMINO: Saldo pendiente | Monto que aún falta por cobrar de uno o varios cobros.
 TERMINO: Cartera vencida o morosidad -> Dashboard | Suma de los cobros vencidos no pagados. Refleja el nivel de riesgo de la cartera.
@@ -592,10 +619,10 @@ FCAT: Inmuebles y contratos
 PREGUNTA: ¿Cómo registro un inmueble? | Entra a Inmuebles y usa Nuevo inmueble. Una vez registrado podrás asociarlo a contratos.
 PREGUNTA: ¿Qué es una localidad o unidad? | Es cada espacio rentable dentro de un inmueble. Los indicadores de ocupación cuentan las unidades para decirte cuántas están ocupadas y cuántas vacantes.
 PREGUNTA: ¿Cómo creo un contrato? | Contratos y luego Nuevo contrato. Es un asistente por pasos: Inmueble, Localidades, Renta, Inquilino, Monto e impuestos, Mantenimiento (opcional) y Verificar. Ver [Alta de contrato](#alta-contrato).
-PREGUNTA: ¿Puedo guardar un contrato a medio capturar? | Sí, queda como borrador y después usas Confirmar contrato para activarlo. Se puede guardar aunque el propietario todavía no tenga datos fiscales.
+PREGUNTA: ¿Puedo guardar un contrato a medio capturar? | Sí, con Guardar como borrador, en cualquier paso del asistente. Se puede guardar aunque el propietario todavía no tenga datos fiscales. Para activarlo, en su detalle usa Opciones y Confirmar contrato: se confirma con lo que tiene guardado, sin recorrer el asistente, y si falta algo Cileo te dice qué.
 PREGUNTA: ¿Puedo cobrar la renta cada dos, tres o seis meses? | Sí. Al crear el contrato eliges la periodicidad: mensual, bimestral, trimestral, cuatrimestral, semestral o anual.
 PREGUNTA: ¿Puedo adjuntar el contrato firmado? | Sí. Al crear o editar el contrato usa Adjuntar documentos: PDF, JPG, PNG, DOC o DOCX de hasta 20 MB cada uno. Luego los consultas con Ver documentos.
-PREGUNTA: ¿Cómo edito o cancelo un contrato? | Desde el detalle del contrato usa Editar o Cancelar; en ambos casos se te pide confirmar la acción.
+PREGUNTA: ¿Cómo edito o cancelo un contrato? | En el detalle del contrato abre Opciones y usa Editar contrato o Cancelar contrato; para cancelar se te pide confirmar. Si el contrato tiene un borrador de extensión o renovación, elimina primero ese borrador.
 PREGUNTA: ¿Puedo agregar notas o comentarios a un contrato? | Sí. Cada contrato tiene un espacio de comentarios para dejar registro de acuerdos o seguimientos.
 PREGUNTA: ¿Cómo sé cuáles inmuebles están ocupados o vacantes? | En el Dashboard, con los indicadores de ocupados (con contrato activo) y vacantes (sin contrato activo), según el periodo y los filtros que elijas.
 PREGUNTA: ¿Puedo elegir qué columnas ver en la tabla de contratos? | Sí. El botón de preferencias (ícono de ajustes, Preferencias: vistas y columnas) abre las pestañas Columnas y Vistas: eliges y reordenas columnas, y guardas la combinación como una Vista propia. Ver [Tabla y vistas](#contratos-tabla).
@@ -607,13 +634,19 @@ PREGUNTA: ¿Dónde capturo el nombre comercial de un contrato? | En el paso Rent
 PREGUNTA: ¿Cómo sé qué contratos están por vencer? | El Dashboard muestra los contratos por vencer. En Contratos, la pestaña Por vencer cuenta los que terminan en los próximos 180 días y ahí filtras por 180, 120, 60, 30 o 15 días, para dar seguimiento a su renovación.
 PREGUNTA: ¿Puedo escribir el concepto de la factura a mi manera? | Sí. En el paso Monto e impuestos del contrato elige Concepto personalizado y escribe el texto con las variables disponibles ([Periodo], [Inmueble], [Localidades], [Accesorios], [Dirección], [Prediales], [Contrato] y [Tipo_de_cambio]); Cileo las llena en cada cobro y te muestra la vista previa. Las mayúsculas de la variable definen el formato. Es el modo que viene marcado en contratos nuevos.
 PREGUNTA: ¿Puedo ver los documentos de un contrato sin abrirlo? | Sí. En la tabla de contratos, la columna Documentos tiene el botón Ver documentos.
-PREGUNTA: ¿Puedo extender un contrato que ya venció? | Sí. En el detalle del contrato usa Extender contrato: la extensión empieza el día siguiente a la fecha de terminación actual, aunque esa fecha ya haya pasado, así no queda un hueco. Eliges el nuevo plazo, la fecha de terminación y, si cambia, la renta.
+PREGUNTA: ¿Puedo extender un contrato que ya venció? | Sí. Extender contrato aparece en Opciones cuando el contrato está Finalizado o En negociación. Crea un contrato nuevo ligado al anterior que empieza el día siguiente a la fecha de terminación actual, aunque esa fecha ya haya pasado, así no queda un hueco. Eliges el nuevo plazo, la fecha de terminación y, si cambia, la renta. Un contrato se extiende o se renueva una sola vez.
+PREGUNTA: ¿Qué pasa cuando un contrato llega a su fecha de terminación? | Depende de la opción Continuar cargo al vencimiento. Sin renovación, el contrato queda Finalizado. Con renovación, queda En negociación (pestaña Tiempo indefinido) y sigue generando sus cobros mes a mes, con sus incrementos, hasta que lo renueves, lo extiendas o lo finalices. Ver [Vencimiento, renovación y cierre](#ciclo-contrato).
+PREGUNTA: ¿Cómo renuevo un contrato? | Si está En negociación, en su detalle usa Opciones y Renovar contrato. Se abre el asistente con las cláusulas del contrato anterior para que ajustes la renta, el plazo y lo demás; el inmueble, las localidades y el inquilino no cambian. El contrato nuevo queda ligado al anterior.
+PREGUNTA: ¿Cómo doy por terminado un contrato que sigue En negociación? | En su detalle usa Opciones y Finalizar contrato, y elige la Fecha de cierre: no puede ser anterior a la fecha de terminación del contrato ni posterior a hoy. Si ya hay cobros emitidos después de esa fecha, Cileo te los muestra y los deja en Ajustes pendientes.
+PREGUNTA: ¿Qué son los Ajustes pendientes de un contrato? | Cobros ya emitidos cuyo monto no coincide con la renta vigente después de una extensión, una renovación o un cierre. Están en Opciones y Ajustes pendientes, con un punto rojo mientras haya alguno. Para cada uno eliges Crear cobro de ajuste, Crear nota de crédito, Editar cobro o No ajustar; nada se emite solo.
+PREGUNTA: ¿Cómo encuentro los contratos que no generan cobros automáticos? | En la tabla de contratos, la columna Cobros automáticos dice Activado o Desactivado; filtra desde su encabezado por Desactivado.
 FCAT: Cobranza y pagos
 PREGUNTA: ¿Cómo genero un cobro? | Cobranza y luego Nuevo cobro, o desde el contrato. Eliges el contrato, agregas los conceptos con sus impuestos y lo generas. El contrato debe tener definida una cuenta de depósito.
 PREGUNTA: Antes de crear cobros me pide una cuenta de depósito, ¿por qué? | Porque cada contrato necesita la cuenta donde se reciben los pagos. Se configura en Administración y luego Cuentas, y se elige en el contrato.
 PREGUNTA: Al aplicar un pago, ¿qué campos son obligatorios? | Siempre Cobro, Fecha, Hora, Importe, Método de pago y Cuenta de depósito. Según el método se piden además Cuenta de origen, Número de rastreo o Comprobante. Con Efectivo (01) o Por definir (99) no se piden esos tres; con Dinero electrónico (06) el rastreo y el comprobante son obligatorios.
 PREGUNTA: ¿Puedo registrar un pago parcial? | Sí, salvo que el cobro ya tenga una factura timbrada como PUE: en ese caso el saldo restante se liquida en un solo pago. Si la factura sigue en borrador, sí se permiten abonos. Si no es tu caso y aun así no te deja, escribe a soporte.
-PREGUNTA: ¿Por qué un cobro aparece Pendiente de confirmación? | Porque necesita que confirmes algo antes de enviarlo: el tipo de cambio en cobros en dólares, la cuenta de depósito, un incremento por INPC o por variación, o un tipo de renta mixto. Su acción es Confirmar y enviar. Antes se llamaba Bloqueado por confirmación.
+PREGUNTA: ¿Por qué un cobro aparece Pendiente de confirmación? | Porque necesita que confirmes algo antes de enviarlo: el tipo de cambio en cobros en dólares, la cuenta de depósito, un incremento por INPC o por variación, o un tipo de renta mixto. La columna Motivo de confirmación de la tabla te dice cuál. Su acción es Confirmar y enviar. Antes se llamaba Bloqueado por confirmación.
+PREGUNTA: ¿Puedo elegir de qué fecha es el tipo de cambio al confirmar un cobro en dólares? | Sí. Al confirmar eliges la Fecha del tipo de cambio y ves los tipos de cambio cercanos; el concepto se actualiza con el que elijas.
 PREGUNTA: ¿Qué significa que un cobro esté vencido? | Que pasó su fecha de pago y conserva saldo pendiente. No es una pestaña: se refleja en la cartera vencida y en la morosidad.
 PREGUNTA: ¿Cómo envío un recordatorio de pago? | Usa Enviar recordatorio desde el cobro. Según el caso, incluye el envío del borrador o de la factura.
 PREGUNTA: ¿Puedo enviar un cobro sin esperar al envío automático? | Sí, con la acción Enviar cobro, que se habilita a partir de su fecha de envío y sigue disponible después.
@@ -683,6 +716,7 @@ PREGUNTA: ¿Cuánto cuesta y qué planes hay? | Se miden por contratos activos: 
 PREGUNTA: ¿Hay prueba sin costo? | Sí, de 30 días, una sola vez por cuenta y solo en los planes En crecimiento y Profesional. Básico no tiene prueba.
 PREGUNTA: ¿El módulo PLD está en todos los planes? | No. Está incluido en En crecimiento, Profesional y Corporativa, pero no en Básico.
 PREGUNTA: ¿El timbrado de las facturas se cobra aparte? | No. Va incluido en el precio del plan y no se cobra por timbre. Lo que aplica es el límite de facturas por mes de tu plan: hasta 50 en Básico, 250 en En crecimiento y 500 en Profesional. Ese límite no se puede rebasar, así que si necesitas facturar más, hay que cambiar de plan. Ver [Planes y precios](#planes).
+PREGUNTA: ¿Por qué no me deja crear ni confirmar un contrato? | Si aparece Alcanzaste el límite de contratos de tu plan, tu cuenta ya tiene el máximo de contratos que permite tu plan. Para seguir, actualiza tu plan, o finaliza o cancela un contrato. Ver [Planes y precios](#planes).
 PREGUNTA: ¿Cómo cambio de plan o de método de pago? | Si en tu cuenta aparece Suscripción y dentro Administrar suscripción, desde ahí puedes cambiar de plan, cambiar el método de pago o cancelar. Si no aparece, pídeselo a tu administrador o escribe a soporte. Ver [Administrar suscripción](#suscripcion).
 PREGUNTA: ¿Cómo pago mi suscripción por transferencia? | Tu cuenta tiene una CLABE de pago fija. Cileo genera la orden de pago sola 5 días antes de que termine tu periodo y te muestra el monto y la CLABE para transferir (SPEI). La acreditación tarda unos minutos y la fecha real del pago queda registrada. Ver [Administrar suscripción](#suscripcion).
 PREGUNTA: ¿Dónde pongo los datos para facturar mi suscripción? | En Suscripción → Administrar suscripción → Completar información fiscal (o Editar información fiscal). Solo el administrador puede capturarla. Ver [Administrar suscripción](#suscripcion).
