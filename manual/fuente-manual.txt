@@ -5,30 +5,31 @@
 TITULO: Manual Cileo
 LEDE: Guía de uso de Cileo: inmuebles, contratos, cobranza, facturación (CFDI) y PLD. Cada sección explica, en pocos pasos, qué hace cada pantalla y cómo se usa.
 TAGS: Capturas reales | Datos ficticios | app.cileo.io
-ACTUALIZADO: 7 de diciembre de 2026
+ACTUALIZADO: 14 de diciembre de 2026
 
 NAV: intro | Introducción | introducción inicio empezar
 
 NAVGRUPO: Operación
 NAV: dashboard | Dashboard | dashboard panorama kpis indicadores
 NAV: inmuebles | Inmuebles | inmuebles propiedades localidades vistas columnas imagen foto
-NAV: contratos | Contratos | contratos arrendamiento extender prórroga vigencia nombre comercial por vencer 180 120 días generar borradores opciones duplicar cobros automáticos
+NAV: contratos | Contratos | contratos arrendamiento extender prórroga vigencia nombre comercial por vencer 180 120 días generar borradores opciones duplicar cargos automáticos cobros automáticos con confirmación aprobar
 NAV: incrementos | Incrementos e INPC | incremento renta mantenimiento inpc variación histórico | sub
 NAV: alta-contrato | Alta de contrato | alta contrato asistente pasos nuevo borrador | sub
-NAV: concepto-factura | Concepto de la factura | concepto fijo personalizado plantilla variables periodo inmueble localidades prediales dirección tipo de cambio prefijo sufijo | sub
+NAV: concepto-factura | Concepto de la factura | concepto fijo personalizado plantilla variables periodo inmueble localidades prediales dirección tipo de cambio simplificado prorrateo mes año prefijo sufijo | sub
 NAV: contratos-tabla | Tabla y vistas | tabla columnas vistas guardadas búsqueda preferencias ordenar descargar csv | sub
 NAV: contratos-documentos | Documentos del contrato | documentos adjuntar pdf contrato firmado ver documentos tabla | sub
 NAV: ciclo-contrato | Vencimiento, renovación y cierre | vencimiento renovar renovación finalizar cierre en negociación tiempo indefinido continuar cargo al vencimiento con renovación sin renovación ajustes pendientes contrato anterior siguiente estados | sub
-NAV: cobranza | Cobranza | cobranza cobros cartera estatus
-NAV: cobranza-tabla | Tabla de cobros y vistas | tabla cobros columnas vistas ordenar serie folio buscar descargar csv cfdi zip carpetas propietario filas por página 100 | sub
-NAV: cobranza-acciones | Acciones de un cobro | acciones pago nota de crédito recordatorio cancelar compartir borrador enviar cobro vencido detalle | sub
-NAV: operaciones-masivas | Timbrar y enviar en bloque | seleccionar varios cobros timbrar borradores enviar facturas masivo operaciones recordatorio restantes todos | sub
-NAV: pago-varios-cobros | Pago a varios cobros | registrar pago varios cobros masivo complemento único liquidar saldos | sub
-NAV: filtros | Panel de filtros | filtros panel dinámicos fecha inmueble propietario | sub
+NAV: cobranza | Facturación y cobranza | facturación y cobranza cargos cobros cartera estatus pestañas programados por confirmar por cobrar vencidos pagados retroactivos
+NAV: cobranza-nombres | Qué cambió de nombre | cobro ahora cargo nombres anteriores nuevos enviado pendiente de envío pendiente de confirmación contactos directorio | sub
+NAV: cobranza-tabla | Tabla de cargos y vistas | tabla cargos cobros columnas vistas ordenar serie folio periodo saldo subtotal impuestos factura pago buscar descargar csv cfdi zip carpetas propietario filas por página 300 | sub
+NAV: cobranza-acciones | Acciones de un cargo | acciones cargo cobro pago nota de crédito recordatorio cancelar compartir borrador enviar al inquilino pasar a por cobrar enviar cobro vencido detalle | sub
+NAV: operaciones-masivas | Timbrar y enviar en bloque | seleccionar varios cargos cobros timbrar borradores enviar facturas masivo operaciones recordatorio restantes todos confirmar tipo de cambio dólares | sub
+NAV: pago-varios-cobros | Pago a varios cargos | registrar pago varios cargos cobros masivo complemento único liquidar saldos | sub
+NAV: filtros | Panel de filtros | filtros panel dinámicos fecha periodo envío inmueble propietario emisor moneda | sub
 
 NAVGRUPO: Facturación
 NAV: facturacion | Facturación (CFDI) | facturación cfdi factura timbrado borrador generar borradores automático xml
-NAV: complementos | Complementos de pago | complemento de pago ppd pue parcialidades ver complemento único | sub
+NAV: complementos | Complementos de pago | complemento de pago ppd pue parcialidades ver complemento único rep timbrado pendiente | sub
 NAV: cancelaciones | Cancelaciones y SAT | cancelar cancelación motivo sat rechazo marcar como vigente revertir | sub
 NAV: notas-credito | Notas de crédito | nota de crédito cancelar sustituir canceladas | sub
 NAV: sustitucion | Sustituir una factura | sustitución sustituir cfdi relacionado | sub
@@ -36,10 +37,10 @@ NAV: sustitucion-pago | Sustituir un pago | sustituir pago complemento de pago s
 
 NAVGRUPO: Cumplimiento y análisis
 NAV: pld | PLD / Cumplimiento | pld lavado dinero cumplimiento uma antilavado analizar contratos avisos cancelar reporte instrumento monetario
-NAV: reportes | Reportes | reportes estado de cuenta período consolidado por contrato morosidad fiscales pdf ahorro de tinta movimientos del período stacking plan rent roll ocupación fecha de corte
+NAV: reportes | Reportes | reportes estado de cuenta período consolidado por contrato morosidad fiscales pdf ahorro de tinta movimientos del período cargos del periodo cobranza efectuada pagos recibidos contratos sin cargo stacking plan rent roll ocupación fecha de corte
 
 NAVGRUPO: Directorio y administración
-NAV: contactos | Contactos | contactos inquilinos propietarios vistas columnas
+NAV: contactos | Directorio | directorio contactos inquilinos propietarios vistas columnas
 NAV: usuarios | Usuarios y permisos | usuarios roles permisos administrador acceso vistas
 NAV: datos-fiscales | Datos Fiscales | datos fiscales rfc régimen csd certificados folio serie de borradores asignar folio al timbrar
 NAV: cuentas | Cuentas | cuentas bancarias depósito cotitulares
@@ -62,23 +63,23 @@ H2: Introducción
 INTRO: Cileo es una plataforma web para administrar arrendamiento inmobiliario. Centraliza en un solo lugar los contratos, la cobranza, la facturación (CFDI) y la gestión de PLD, con información trazable. Usa el menú lateral para navegar; el vocabulario está en el [Glosario](#glosario) y las dudas comunes en las [Preguntas frecuentes](#faq).
 P: **Para quién es.** Propietarios, administradores de inmuebles y equipos que rentan departamentos, locales, oficinas o bodegas, desde un primer contrato hasta portafolios corporativos multiciudad.
 P: **No requiere instalación.** Funciona desde el navegador en app.cileo.io; solo inicias sesión con tu cuenta.
-P: **Menú principal.** Dashboard, Inmuebles, Contratos, Cobranza, PLD, Contactos y Administración (Usuarios, Datos Fiscales, Cuentas e Impuestos). Según tu cuenta, también aparecen Reportes y Suscripción. Solo el administrador ve Administración y Suscripción.
-STEPPER: Datos fiscales > Inmuebles > Contactos > Contratos > Cobranza
+P: **Menú principal.** Inmuebles, Contratos, Directorio, Facturación y cobranza, PLD, **Métricas** (con Reportes y Dashboard) y **Administración** (con Administración, donde están Usuarios, Datos Fiscales, Cuentas e Impuestos, y con Suscripciones). Lo que ves depende de tu plan, de tu rol y de lo habilitado en tu cuenta; si un menú solo tiene una opción para ti, aparece directo con el nombre de esa opción. Solo el administrador ve Administración y Suscripciones.
+STEPPER: Datos fiscales > Inmuebles > Directorio > Contratos > Facturación y cobranza
 CAP: Ruta recomendada para poner en marcha tu operación.
 P: Así se recorre esa ruta:
 LISTA:
 - **Datos fiscales:** la información del emisor para facturar (RFC, régimen, domicilio y certificados), en Administración y luego Datos Fiscales. Puedes guardarlos sin los certificados (CSD) y completarlos después; para timbrar facturas sí se necesitan.
 - **Inmuebles:** registra tus propiedades y sus localidades.
-- **Contactos:** da de alta a propietarios e inquilinos.
+- **Directorio:** da de alta a propietarios e inquilinos.
 - **Contratos:** crea los contratos de arrendamiento.
-- **Cobranza:** genera cobros y dales seguimiento.
+- **Facturación y cobranza:** genera cargos y dales seguimiento.
 
 DIVISOR: Operación
 
 SECCION: dashboard
 KICKER: 01 · Panorama
 H2: Dashboard
-INTRO: Los indicadores clave de tu operación, en **tres vistas** que se cambian con la barra lateral izquierda. Navega entre ellas con el carrusel. Todo se filtra por periodo y portafolio.
+INTRO: Está en el menú **Métricas**. Los indicadores clave de tu operación, en **tres vistas** que se cambian con la barra lateral izquierda. Navega entre ellas con el carrusel. Todo se filtra por periodo y portafolio.
 CARRUSEL: dashCar
 SLIDE: Inmuebles | app.cileo.io/dashboard/properties
 SHOT: 01-dashboard-de-inmuebles.webp | Dashboard de Inmuebles
@@ -104,13 +105,13 @@ DIVISOR: Propiedades
 SECCION: inmuebles
 KICKER: 02 · Propiedades
 H2: Inmuebles
-INTRO: El catálogo de tus propiedades. Cada inmueble agrupa sus localidades (unidades rentables) y es la base sobre la que se crean contratos y cobros.
+INTRO: El catálogo de tus propiedades. Cada inmueble agrupa sus localidades (unidades rentables) y es la base sobre la que se crean contratos y cargos.
 SHOT: 04-lista-de-inmuebles.webp | Lista de Inmuebles | app.cileo.io/properties
 MARCAS: 1:20,13 | 3:82,24 | 2:14,48
 PASO: Resumen | Localidades rentadas, disponibles, totales y porcentaje de ocupación.
 PASO: Lista | Nombre comercial, dirección, superficie y localidades por propiedad.
 PASO: Nuevo inmueble | El botón `Nuevo inmueble` da de alta una propiedad; el buscador acota la lista.
-P: **Columnas y vistas.** La tabla de inmuebles tiene el mismo botón de **preferencias** (Preferencias: vistas y columnas) que Contratos y Cobranza. En **Columnas** puedes alternar entre las columnas del inmueble (nombre comercial, dirección, superficie, localidades, estacionamientos, bodegas y otros) y las de la subtabla de **localidades** (superficie, tipo, propietario, cuenta predial, contrato, vigencia y renta), y guardar todo como una **Vista**. Ver [Tabla y vistas](#contratos-tabla).
+P: **Columnas y vistas.** La tabla de inmuebles tiene el mismo botón de **preferencias** (Preferencias: vistas y columnas) que Contratos y Facturación y cobranza. En **Columnas** puedes alternar entre las columnas del inmueble (nombre comercial, dirección, superficie, localidades, estacionamientos, bodegas y otros) y las de la subtabla de **localidades** (superficie, tipo, propietario, cuenta predial, contrato, vigencia y renta), y guardar todo como una **Vista**. Ver [Tabla y vistas](#contratos-tabla).
 P: **Imagen del inmueble.** En el menú de cada inmueble, **Subir imagen de la propiedad** te deja agregar una foto del inmueble en JPG o PNG de hasta 5 MB; si ya tiene una, la nueva la reemplaza. La columna **Imagen** de la tabla tiene **Ver imagen** para abrirla y, desde esa vista previa, **Eliminar imagen**. Requiere permiso de edición.
 
 DIVISOR: Arrendamiento
@@ -121,8 +122,8 @@ H2: Contratos
 INTRO: El acuerdo de arrendamiento que conecta un inmueble, un inquilino y un propietario. Es el eje que alimenta la cobranza, la facturación y el PLD.
 SHOT: 05-lista-de-contratos.webp | Lista de Contratos | app.cileo.io/contracts
 CAP: Cada contrato con su inmueble, inquilino, vigencia y estatus.
-P: En el detalle del contrato, el botón **Opciones** reúne sus acciones: **Editar contrato**, **Confirmar contrato** (si es borrador), **Duplicar contrato**, **Extender contrato**, **Renovar contrato**, **Finalizar contrato**, **Ver contrato siguiente**, **Ajustes pendientes** y **Cancelar contrato** (con confirmación). Cada una aparece solo cuando aplica al estado del contrato; Editar y Cancelar se ven desactivadas en un contrato finalizado o cancelado. Desde el detalle también agregas comentarios y generas un **Nuevo cobro**.
-P: **Nombre comercial.** Cada contrato puede llevar un **Nombre comercial** opcional, por ejemplo el nombre con el que opera el negocio del inquilino en esa localidad. Se captura en el paso Renta del asistente (o al editar el contrato) y aparece en el detalle del contrato, en el detalle del cobro y como columna en las tablas de Contratos y de Cobranza, donde puedes mostrarla u ocultarla desde preferencias.
+P: En el detalle del contrato, el botón **Opciones** reúne sus acciones: **Editar contrato**, **Confirmar contrato** (si es borrador), **Duplicar contrato**, **Extender contrato**, **Renovar contrato**, **Finalizar contrato**, **Ver contrato siguiente**, **Ajustes pendientes** y **Cancelar contrato** (con confirmación). Cada una aparece solo cuando aplica al estado del contrato; Editar y Cancelar se ven desactivadas en un contrato finalizado o cancelado. Desde el detalle también agregas comentarios y generas un **Nuevo cargo**.
+P: **Nombre comercial.** Cada contrato puede llevar un **Nombre comercial** opcional, por ejemplo el nombre con el que opera el negocio del inquilino en esa localidad. Se captura en el paso Renta del asistente (o al editar el contrato) y aparece en el detalle del contrato, en el detalle del cargo y como columna en las tablas de Contratos y de Facturación y cobranza, donde puedes mostrarla u ocultarla desde preferencias.
 P: **Extender contrato.** Continúa un contrato que ya venció, en estado **Finalizado** o **En negociación**, sin volver a capturarlo. Se crea un **contrato nuevo** que conserva la información actual y queda ligado al anterior: defines el **ID del contrato** (Cileo sugiere uno numerado, por ejemplo C-1_1, que puedes editar), la **Renta mensual**, el tipo de plazo y las fechas, y antes de crearlo revisas el **Detalle del contrato a crear**. La extensión empieza el día siguiente a la fecha de terminación actual, **aunque esa fecha ya haya pasado**, para que no quede un hueco. No conserva los meses de gracia del contrato anterior, y te pide confirmar los meses de gracia y el monto del depósito en garantía; si cambia la renta, **Usar sugerido** propone un depósito en la misma proporción. Un contrato se extiende o se renueva una sola vez: si otro contrato ya lo continúa, aparece **Ver contrato siguiente**. Ver [Vencimiento, renovación y cierre](#ciclo-contrato).
 
 H3: Alta de contrato (asistente) | alta-contrato
@@ -132,41 +133,45 @@ STEPPER: Inmueble > Localidades > Renta > Inquilino > Monto e impuestos > Manten
 LISTA:
 - En el primer paso defines la **fecha de inicio**, el **tipo de plazo** y seleccionas el inmueble.
 - En el paso **Renta** puedes capturar el **Nombre comercial (opcional)** del contrato.
-- **Plazo:** determinado o indefinido (sin fecha de fin). Los dos generan cobros con normalidad.
-- **Continuar cargo al vencimiento:** en contratos con plazo determinado eliges **Con renovación** o **Sin renovación**. Con renovación, si el contrato vence sin extenderse, renovarse ni darse por terminado, sigue generando sus cobros mes a mes, con sus incrementos. Ver [Vencimiento, renovación y cierre](#ciclo-contrato).
+- **Plazo:** determinado o indefinido (sin fecha de fin). Los dos generan cargos con normalidad.
+- **Generar cargos automáticamente:** en el paso **Renta** eliges **Sí, generar** (Cileo crea los cargos del contrato por su cuenta), **Con confirmación** (los crea, pero cada uno queda **Por confirmar** hasta que lo revisas, editas sus conceptos si hace falta y lo apruebas) o **No generar** (los capturas tú). La opción se ve en Verifica los datos y en el detalle del contrato.
+- **Continuar cargo al vencimiento:** en contratos con plazo determinado eliges **Con renovación** o **Sin renovación**. Con renovación, si el contrato vence sin extenderse, renovarse ni darse por terminado, sigue generando sus cargos mes a mes, con sus incrementos. Ver [Vencimiento, renovación y cierre](#ciclo-contrato).
 - **Renta variable:** el cálculo de renta variable solo aplica para rentas de tipo **Mixta**; en los demás tipos el campo aparece desactivado.
 - **Periodicidad de la renta:** Mensual, Bimestral, Trimestral, Cuatrimestral, Semestral o Anual.
 - **Concepto de la factura:** en el paso **Monto e impuestos** eliges cómo se arma el concepto de la renta: **Concepto personalizado** (la opción que viene marcada en contratos nuevos) o **Concepto fijo**. Ver [Concepto de la factura](#concepto-factura).
-- **Generar borradores:** también en el paso **Monto e impuestos** eliges **Automático** o **Manual**. En Automático, Cileo crea un **borrador de factura** cada vez que se emite un cobro de ese contrato. Los borradores **no se timbran solos**: los revisas y los timbras tú. La opción elegida se ve en Verifica los datos y en el detalle del contrato.
+- **Generar borradores:** también en el paso **Monto e impuestos** eliges **Automático** o **Manual**. En Automático, Cileo crea un **borrador de factura** cuando cada cargo de ese contrato pasa a **Por cobrar**. Los borradores **no se timbran solos**: los revisas y los timbras tú. La opción elegida se ve en Verifica los datos (como **Borrador de factura**) y en el detalle del contrato.
 - **Mantenimiento** es un paso opcional, con su propio concepto y periodicidad.
 - **Borrador:** con **Guardar como borrador**, disponible en cualquier paso, guardas el contrato incompleto. Un borrador se puede guardar aunque el propietario todavía no tenga datos fiscales. Para activarlo, en su detalle usa **Opciones → Confirmar contrato**: se confirma con la información que tiene guardada, sin recorrer el asistente. Si falta algo, por ejemplo los datos fiscales del propietario o una localidad que ya no está disponible, Cileo te dice qué es y te lleva a ese paso.
-- **Al editar** un contrato puedes moverte libremente entre los pasos y guardar desde cualquiera. Un borrador muestra su marca de borrador y su código arriba del asistente.
+- **Al editar** un contrato puedes moverte libremente entre los pasos y guardar desde cualquiera. Un borrador muestra su marca de borrador y su código arriba del asistente. Al editar también ves ahí el nombre del inquilino.
 - Si tu plan ya llegó a su límite de contratos, Cileo no te deja crear ni confirmar otro y te lo explica. Ver [Planes y precios](#planes).
 
 H3: Concepto de la factura (fijo o personalizado) | concepto-factura
-P: En el paso **Monto e impuestos** del asistente, arriba de los conceptos agregados, eliges el modo del concepto de la renta. Lo que definas ahí es el texto que llevan los cobros y las facturas de ese contrato, también los retroactivos.
+P: En el paso **Monto e impuestos** del asistente, arriba de los conceptos agregados, eliges el modo del concepto de la renta. Lo que definas ahí es el texto que llevan los cargos y las facturas de ese contrato, también los retroactivos.
 LISTA:
-- **Concepto personalizado:** escribes el concepto completo en **Concepto de la factura** y, con un clic, insertas las **variables disponibles**: [Periodo], [Inmueble], [Localidades], [Accesorios], [Dirección], [Prediales], [Contrato] y [Tipo_de_cambio]. Cileo las sustituye con los datos del contrato en cada cobro. Es la opción que viene marcada al crear un contrato nuevo, con una plantilla inicial que puedes editar o regresar a como estaba con **Restablecer**.
+- **Concepto personalizado:** escribes el concepto completo en **Concepto de la factura** y, con un clic, insertas las **variables disponibles**: [Periodo], [Inmueble], [Localidades], [Accesorios], [Dirección], [Prediales], [Contrato], [Tipo_de_cambio], [Tipo_de_cambio_simplificado], [Prorrateo], [Mes] y [Año]. Cileo las sustituye con los datos del contrato en cada cargo. Es la opción que viene marcada al crear un contrato nuevo, con una plantilla inicial que puedes editar o regresar a como estaba con **Restablecer**.
 - **Las mayúsculas de la variable definen el formato:** [periodo] da "marzo 2026", [PERIODO] da "MARZO 2026" y [Periodo] da "Marzo 2026".
 - Mientras escribes ves la **vista previa** del concepto con los datos del contrato (o con datos de ejemplo si aún faltan). La plantilla admite hasta 1000 caracteres; si escribes una variable que no existe, Cileo te lo indica antes de guardar.
-- En contratos en dólares, usa la variable [Tipo_de_cambio] para que la leyenda del tipo de cambio se incluya sola; no la escribas a mano.
+- En contratos en dólares, usa la variable [Tipo_de_cambio] para que la leyenda del tipo de cambio se incluya sola; no la escribas a mano. Si prefieres redactar tú la introducción de esa leyenda, [Tipo_de_cambio_simplificado] la escribe sin el inicio "MONTO EQUIVALENTE A".
+- **[Mes]** y **[Año]** escriben el mes y el año en que empieza el periodo, para redactar, por ejemplo, "RENTA NOVIEMBRE DE 2026". Si el cargo abarca más de un mes (porque el contrato no factura el día 1, o porque la renta es trimestral, semestral o anual), [Mes] nombra solo el primero; para describir el periodo completo usa [Periodo].
+- **[Prorrateo]** escribe los días cobrados, por ejemplo "(12 de 30 días)", solo cuando el cargo cubre una parte del periodo. En un mes completo no escribe nada, y por eso en la vista previa del contrato se ve vacío.
 - Evita la palabra "mantenimiento" en el concepto de la renta: Cileo la usa para distinguir las cuotas de mantenimiento y podría clasificar mal la factura en PLD.
 - **Concepto fijo:** el concepto se arma solo con el **Prefijo del concepto**, el periodo de renta, las localidades y el **Sufijo del concepto** (opcional), que es el lugar para agregar, por ejemplo, la dirección del inmueble o una o varias cuentas prediales. Los contratos que ya existían conservan este modo hasta que lo cambies al editarlos.
 - Si editas las **localidades** de un contrato con concepto fijo, el concepto se actualiza con las localidades nuevas y la vista previa ya las muestra antes de guardar.
 - El concepto del **mantenimiento** se sigue capturando en su propio paso, con su prefijo y su sufijo.
 
 H3: Tabla de contratos y vistas | contratos-tabla
-P: La tabla muestra Contrato, Inmueble, Localidades, Propietario, Inquilino, Nombre comercial, fechas, Próximo incremento, Renta actual, Moneda y **Cobros automáticos**, con paginación y búsqueda (también por localidad). Al hacer clic en el encabezado de una columna, la tabla se ordena por ella. Las pestañas son **Activos**, **Por vencer**, **Pendientes**, **Borradores**, **Tiempo indefinido**, **Finalizados**, **Cancelados** y **Todos**.
+P: La tabla muestra Contrato, Inmueble, Localidades, Propietario, Inquilino, Nombre comercial, fechas, Próximo incremento, Renta actual, Moneda y **Cargos automáticos**, con paginación y búsqueda (también por localidad). Al hacer clic en el encabezado de una columna, la tabla se ordena por ella. Las pestañas son **Activos**, **Por vencer**, **Pendientes**, **Borradores**, **Tiempo indefinido**, **Finalizados**, **Cancelados** y **Todos**.
 LISTA:
 - El botón de **preferencias** (ícono de ajustes, junto a los filtros; al pasar el cursor dice **Preferencias: vistas y columnas**) abre un panel con dos pestañas: **Vistas** y **Columnas**.
 - En **Columnas** eliges cuáles ver, las reordenas (arrastrando o con las flechas) y ajustas su ancho. Si la pantalla no alcanza para todas, algunas se marcan como **oculta por ancho** y puedes mostrarlas desde ahí.
 - En **Vistas** guardas columnas, orden y filas por página. Puedes Guardar vista, Guardar cambios, Guardar como nueva, Renombrar, Eliminar y elegir cuál usar al abrir la tabla.
 - Las vistas son de cada usuario: lo que guardes no cambia lo que ven tus compañeros.
-- Con el menú **Descargar** obtienes el CSV con todas las columnas. Solo se descargan las filas visibles. La tabla muestra hasta **100 filas por página** (10, 20, 50 o 100; ya no existe la opción Todos): si tienes más, descarga página por página o acota la tabla con filtros.
+- Con el menú **Descargar** obtienes el CSV con todas las columnas. Solo se descargan las filas visibles. La tabla abre con 50 filas y muestra hasta **300 filas por página** (10, 20, 50, 100 o 300): si tienes más, descarga página por página o acota la tabla con filtros.
 - Al buscar, los contadores de las pestañas siguen mostrando los totales generales.
 - La pestaña **Por vencer** cuenta los contratos que terminan en los próximos **180 días** y, dentro de ella, filtras por **180, 120, 60, 30 o 15 días**. Al pasar el cursor por el aviso de la pestaña ves cuántos vencen en 15 días.
 - La columna **Documentos** tiene el botón **Ver documentos**, que abre los documentos del contrato sin entrar a su detalle; si el contrato no tiene documentos, el botón aparece desactivado.
-- La columna **Cobros automáticos** dice si el contrato genera sus cobros solo (**Activado**) o no (**Desactivado**). Desde su encabezado filtras por cualquiera de los dos, por ejemplo para encontrar los contratos que no generan cobros automáticos.
+- La columna **Cargos automáticos** dice si el contrato genera sus cargos solo (**Activado**, también cuando es Con confirmación) o no (**Desactivado**). Desde su encabezado filtras por cualquiera de los dos, por ejemplo para encontrar los contratos que no generan cargos automáticos.
+- Los filtros de vencimiento y de cargos automáticos se conservan en la dirección de la página: siguen ahí si abres un contrato y regresas con el botón Atrás del navegador.
 
 H3: Documentos del contrato | contratos-documentos
 P: Al crear o editar un contrato puedes **adjuntar documentos**: archivos PDF, JPG, PNG, DOC o DOCX de hasta 20 MB cada uno, con nombre y fechas de emisión y vencimiento opcionales. Es donde se guarda, por ejemplo, el contrato firmado.
@@ -174,113 +179,142 @@ P: Desde el detalle del contrato tienes **Ver documentos**, con vista previa y d
 
 H3: Vencimiento, renovación y cierre | ciclo-contrato
 P: **Estados de un contrato.** **Borrador** (guardado sin confirmar), **Pendiente** (confirmado, su fecha de inicio todavía no llega), **Activo**, **En negociación**, **Finalizado** y **Cancelado**. Cileo los cambia solo: un contrato Pendiente pasa a Activo cuando llega su fecha de inicio y, al pasar su fecha de terminación, pasa a **Finalizado** o, si tiene activada la opción Continuar cargo al vencimiento, a **En negociación**. El estado se ve en el detalle del contrato.
-P: **Continuar cargo al vencimiento.** Es la opción **Con renovación** o **Sin renovación** del asistente, solo para contratos con fecha de terminación. Con renovación, si el contrato vence sin extenderse, renovarse ni darse por terminado, **sigue generando sus cobros mes a mes, con sus incrementos, por tiempo indefinido**: queda En negociación y lo encuentras en la pestaña **Tiempo indefinido** de Contratos. La opción se ve en el detalle del contrato. No puedes activarla si alguna de sus localidades ya está asignada a un contrato futuro, ni desactivarla en un contrato que ya está en negociación.
+P: **Continuar cargo al vencimiento.** Es la opción **Con renovación** o **Sin renovación** del asistente, solo para contratos con fecha de terminación. Con renovación, si el contrato vence sin extenderse, renovarse ni darse por terminado, **sigue generando sus cargos mes a mes, con sus incrementos, por tiempo indefinido**: queda En negociación y lo encuentras en la pestaña **Tiempo indefinido** de Contratos. La opción se ve en el detalle del contrato. No puedes activarla si alguna de sus localidades ya está asignada a un contrato futuro, ni desactivarla en un contrato que ya está en negociación.
 P: Un contrato **En negociación** se resuelve desde **Opciones** de una de tres formas:
 LISTA:
 - **Renovar contrato:** abre el asistente con todas las cláusulas del contrato anterior ya llenas para que las ajustes, por ejemplo la renta o el plazo. El inmueble, las localidades y el inquilino no cambian. El contrato nuevo empieza después del anterior, sin meses de gracia, con un código sugerido y numerado (C-1_1, luego C-1_2) que puedes editar. Al terminar usas **Renovar contrato** (o **Confirmar renovación** si la guardaste como borrador) y Cileo te pide confirmar los meses de gracia y el depósito en garantía, con **Usar sugerido** si cambió la renta.
 - **Extender contrato:** crea la extensión ligada al contrato anterior. Ver [Contratos](#contratos).
-- **Finalizar contrato:** eliges la **Fecha de cierre**, que no puede ser anterior a la fecha de terminación del contrato ni posterior a hoy. Si ya se emitieron cobros después de esa fecha, Cileo te los enlista antes de confirmar.
+- **Finalizar contrato:** eliges la **Fecha de cierre**, que no puede ser anterior a la fecha de terminación del contrato ni posterior a hoy. Si ya se emitieron cargos después de esa fecha, Cileo te los enlista antes de confirmar.
 P: El contrato anterior y el nuevo quedan ligados: en el detalle ves **Contrato anterior** y **Contrato siguiente**. Un contrato en negociación no se duplica: se renueva o se extiende. Si un contrato tiene un borrador de extensión o renovación, elimina ese borrador antes de cancelar el contrato.
-P: **Ajustes pendientes.** Cuando una extensión, una renovación o el cierre dejan cobros ya emitidos cuyo monto no coincide con la renta vigente para los días que cubren, esos cobros aparecen en **Opciones → Ajustes pendientes**, con un punto rojo en la opción y un aviso en el detalle mientras haya pendientes. La tabla muestra el folio (o Sin timbrar), el **Periodo de renta**, los **Días traslapados**, el **Nuevo monto** y la **Diferencia**, sin impuestos y prorrateados por los días traslapados. Nada se emite solo: cada acción abre el flujo con el monto sugerido.
+P: **Ajustes pendientes.** Cuando una extensión, una renovación o el cierre dejan cargos ya emitidos cuyo monto no coincide con la renta vigente para los días que cubren, esos cargos aparecen en **Opciones → Ajustes pendientes**, con un punto rojo en la opción y un aviso en el detalle mientras haya pendientes. La tabla muestra el folio (o Sin timbrar), el **Periodo de renta**, los **Días traslapados**, el **Nuevo monto** y la **Diferencia**, sin impuestos y prorrateados por los días traslapados. Nada se emite solo: cada acción abre el flujo con el monto sugerido.
 LISTA:
-- Si la renta vigente es mayor: **Crear cobro de ajuste**.
-- Si es menor: **Crear nota de crédito** cuando el cobro ya está timbrado, o **Editar cobro** si todavía no.
-- **No ajustar** deja el cobro como está; puedes **Reabrir** el ajuste después.
+- Si la renta vigente es mayor: **Crear cargo de ajuste**.
+- Si es menor: **Crear nota de crédito** cuando el cargo ya está timbrado, o **Editar cargo** si todavía no.
+- **No ajustar** deja el cargo como está; puedes **Reabrir** el ajuste después.
 
 H3: Incrementos e INPC | incrementos
-P: Desde el menú de un contrato en la tabla, **Histórico de incrementos** muestra los incrementos de renta o de mantenimiento aplicados y permite agregar uno nuevo. También se agrega al confirmar un cobro que quedó **Pendiente de confirmación** por un incremento.
+P: Desde el menú de un contrato en la tabla, **Histórico de incrementos** muestra los incrementos de renta o de mantenimiento aplicados y permite agregar uno nuevo. También se agrega al confirmar un cargo que quedó **Por confirmar** por un incremento.
 LISTA:
 - Si el incremento es **por INPC**, eliges el **INPC inicial** y el **INPC final** por mes, y Cileo calcula la **Variación de INPC**. El INPC final debe ser posterior al inicial.
+- Si el INPC del mes final **todavía no se publica**, Cileo te lo avisa (por ejemplo, "INPC de noviembre de 2026 aún no publicado") y deja ese mes sin elegir, en lugar de calcular una variación. Cuando ya se puede calcular, junto al nuevo monto ves la cantidad **sugerida**.
 - Si es una **variación de monto**, capturas la nueva renta o el nuevo mantenimiento y Cileo muestra el porcentaje de variación.
 - En los dos casos defines la **Fecha de incremento** y puedes dejar comentarios.
+- Con **Aplicar a cobros no enviados** activado, el nuevo monto se aplica a los cargos programados o por confirmar cuyo periodo termina en la fecha del incremento o después. Los cargos anteriores a esa fecha no cambian.
 P: Qué índice y qué periodo corresponden a tu contrato lo define lo pactado en él.
 
 DIVISOR: Cobranza
 
 SECCION: cobranza
 KICKER: 04 · Cobranza
-H2: Cobranza
-INTRO: Aquí se generan, controlan y dan seguimiento los cobros de renta y los conceptos asociados. Arriba se muestra el panorama de cartera: cuentas por cobrar pendientes y vencidas, pagadas, y los totales vencido y pagado del periodo.
-SHOT: 07-pantalla-de-cobranza.webp | Pantalla de Cobranza | app.cileo.io/billings
+H2: Facturación y cobranza
+INTRO: Aquí se generan, controlan y dan seguimiento los **cargos** de renta y los conceptos asociados. Es la sección que antes se llamaba Cobranza, y un cargo es lo que antes se llamaba cobro. Arriba ves cuatro tarjetas con el resumen: **Por cobrar**, **Vencido**, **Cobrado** y **Por confirmar**.
+SHOT: 07-pantalla-de-cobranza.webp | Pantalla de Facturación y cobranza | app.cileo.io/billings
 MARCAS: 1:7,13 | 2:8,30 | 3:90,36 | 4:84,58
-PASO: Panorama de cartera | Cuentas por cobrar pendientes y vencidas, pagadas, y los totales del periodo.
-PASO: Pestañas por estatus | Todos, Pendiente de envío, Pendiente de confirmación, Enviado, Pagado, Retroactivos y Cancelado.
-PASO: Nuevo cobro y acciones | Junto a Nuevo cobro está Registrar pago, para aplicar un pago a varios cobros. El menú de tres puntos ofrece Generar factura, Agregar pago, Enviar recordatorio y Generar nota de crédito.
-PASO: Multi-moneda y descargas | Cobros en pesos o en dólares; con el menú Descargar obtienes el CSV o los CFDIs.
-P: **Estatus de un cobro.** Los primeros siete son también pestañas de la tabla; los dos últimos son estados que aparecen durante una cancelación:
+CAP: La captura es anterior al cambio de nombres de diciembre de 2026: en tu pantalla verás los nombres que usa este texto.
+PASO: Tarjetas de resumen | Por cobrar, Vencido, Cobrado y Por confirmar, según los filtros que tengas puestos.
+PASO: Pestañas | Programados, Por confirmar, Por cobrar, Vencidos, Pagados, Retroactivos, Cancelados y Todos, cada una con su número de cargos.
+PASO: Nuevo cargo y acciones | Junto a Nuevo cargo está Registrar pago, para aplicar un pago a varios cargos. El menú de tres puntos de cada cargo ofrece sus acciones, por ejemplo Generar factura, Agregar pago o Enviar al inquilino.
+PASO: Multi-moneda y descargas | Cargos en pesos o en dólares; con el menú Descargar obtienes el CSV o los CFDIs.
+P: **Las tarjetas.** **Por cobrar** suma el saldo de los cargos que todavía no vencen. **Vencido** suma el saldo de los que ya vencieron y dice cuántos son. **Cobrado** suma los pagos recibidos en el periodo que tengas filtrado (o en todos los períodos si no hay uno). **Por confirmar** cuenta los cargos que esperan tu confirmación; al pasar el cursor ves los motivos. Los montos en pesos y en dólares se muestran por separado.
+P: **Estatus de un cargo.** Cada uno tiene su pestaña:
 LISTA:
-- **Pendiente de envío:** generado, todavía no se envía al inquilino.
-- **Pendiente de confirmación:** necesita que confirmes un dato antes de enviarse.
-- **Enviado:** ya se envió al inquilino y espera pago.
-- **Parcialmente pagado:** tiene abonos, pero queda saldo.
+- **Programado:** generado; su fecha de envío todavía no llega o aún no pasa a cobro.
+- **Por confirmar:** necesita que confirmes un dato o que lo apruebes antes de pasar a Por cobrar.
+- **Por cobrar:** ya está en cobro, tiene saldo y no ha vencido.
+- **Vencido:** está en cobro, conserva saldo y ya pasó su fecha de vencimiento.
 - **Pagado:** liquidado por completo.
-- **Retroactivos:** cobros de periodos anteriores.
-- **Cancelado:** anulado.
-- **Cancelación pendiente:** se solicitó al SAT cancelar la factura y se espera su respuesta.
-- **Cancelación no aprobada:** el SAT rechazó la cancelación. Ver [Cancelaciones y respuestas del SAT](#cancelaciones).
-P: **Pendiente de envío por periodo.** Al abrir esa pestaña verás los cobros con fecha de envío en el **mes actual y el siguiente**. Puedes cambiar las fechas desde el panel de filtros; **Restablecer filtros** regresa a ese periodo.
-NOTA: **Vencido no es una pestaña.** Un cobro está vencido cuando pasó su fecha de pago y conserva saldo pendiente; eso se refleja en la cartera vencida y en la morosidad.
-P: En las pestañas Todos, Enviado, Pagado y Cancelado hay un **selector por tipo de comprobante**: Facturas, Complementos de pago y Notas de crédito, cada uno con sus propias columnas. Si hay cobros con cancelación rechazada, la pestaña Cancelado muestra un aviso para que los atiendas.
-NOTA: **¿Cuándo un cobro queda Pendiente de confirmación?** Cuando hace falta confirmar un dato antes de enviarlo: tipo de cambio por definir (cobros en dólares), cuenta de depósito pendiente, un incremento de renta o de mantenimiento (por INPC o por una variación de monto), o un tipo de renta mixto. Estos cobros muestran la acción **Confirmar y enviar**, y la columna **Motivo de confirmación** de la tabla te dice qué falta: **Incremento de Renta**, **Incremento de Mantenimiento**, **Renta Mixta** o **Tipo de Cambio**. Antes se llamaba Bloqueado por confirmación.
-P: **Multi-moneda.** Los cobros pueden ser en pesos o en dólares, con el tipo de cambio del DOF registrado. Al confirmar el tipo de cambio de un cobro en dólares eliges la **Fecha del tipo de cambio** y ves los **Tipos de cambio cercanos**; si no hay tipo de cambio publicado para esa fecha, Cileo te lo indica, y el concepto se actualiza con el tipo de cambio que elijas. Si el pago llega en una moneda distinta a la de la factura, al registrarlo capturas el tipo de cambio y lo puedes editar; el complemento de pago se emite con esa equivalencia. Los pagos cancelados ya no cuentan en el Dashboard, en PLD ni en los reportes.
+- **Retroactivo:** cargo de un periodo anterior. Entra a la cobranza cuando usas **Aprobar y pasar a Por cobrar**.
+- **Cancelado:** anulado. Si la cancelación de su factura sigue en curso, dice **Cancelado · en trámite**; si el SAT la rechazó, dice **Cancelado · rechazada por el SAT**. Ver [Cancelaciones y respuestas del SAT](#cancelaciones).
+P: **Pagos parciales.** Un cargo con abonos se queda en Por cobrar, o en Vencidos si ya venció, con su saldo pendiente. La columna **Pago** dice **Parcial**.
+P: **Fechas con las que abre cada pestaña.** **Programados** abre con los cargos cuya **fecha de envío** cae en el mes actual y el siguiente; **Todos**, con los que tienen su **periodo** en esos dos meses; **Pagados** y **Cancelados**, con el periodo del mes actual. Las demás abren sin filtro de fecha. Si no encuentras un cargo, revisa primero las fechas en el panel de filtros. Las fechas que tú eliges se conservan al cambiar de pestaña, y **Restablecer filtros** regresa a las de cada pestaña.
+NOTA: **Vencidos ahora es una pestaña.** Reúne los cargos en cobro con saldo cuya fecha de vencimiento ya pasó. La pestaña Por cobrar muestra solo los que todavía no vencen.
+P: En las pestañas Por cobrar, Pagados, Cancelados y Todos hay un **selector por tipo de comprobante**: **Facturas**, **Pagos** (antes Complementos de pago) y **Notas de crédito**, cada uno con sus propias columnas. Si hay cargos con cancelación rechazada, la pestaña Cancelados muestra un punto de aviso para que los atiendas.
+NOTA: **¿Cuándo un cargo queda Por confirmar?** Cuando hace falta confirmar un dato antes de cobrarlo: tipo de cambio por definir (cargos en dólares), cuenta de depósito pendiente, un incremento de renta o de mantenimiento (por INPC o por una variación de monto), o un tipo de renta mixto. La columna **Motivo** te dice qué falta: **Tipo de cambio**, **Incremento** o **Renta mixta**. También queda Por confirmar cada cargo automático de un contrato en **Con confirmación**: ahí revisas y editas sus conceptos antes de aprobarlo. La acción es **Confirmar y pasar a Por cobrar**. Antes se llamaba Pendiente de confirmación.
+P: **Multi-moneda.** Los cargos pueden ser en pesos o en dólares, con el tipo de cambio del DOF registrado. Al confirmar el tipo de cambio de un cargo en dólares eliges la **Fecha del tipo de cambio** y ves los **Tipos de cambio cercanos**; si no hay tipo de cambio publicado para esa fecha, Cileo te lo indica, y el concepto se actualiza con el tipo de cambio que elijas. Si el pago llega en una moneda distinta a la de la factura, al registrarlo capturas el tipo de cambio y lo puedes editar; el complemento de pago se emite con esa equivalencia. Los pagos cancelados ya no cuentan en el Dashboard, en PLD ni en los reportes. Para confirmar el tipo de cambio de varios cargos a la vez, ver [Timbrar y enviar en bloque](#operaciones-masivas).
 
-H3: Tabla de cobros y vistas | cobranza-tabla
-P: La tabla de cobros muestra Cobro, Inquilino · Contrato, Nombre comercial, Inmueble · Localidades, Propietario, Estado, Fechas, Conceptos, Tipo, CFDIs, **Serie · Folio** de la factura principal (en una sola columna), Sin impuestos y Total. Al hacer clic en el encabezado se ordena por Inquilino · Contrato, Inmueble, Propietario, Fechas o Serie · Folio. El buscador encuentra un cobro también por el **folio de su factura**.
+H3: Qué cambió de nombre (diciembre de 2026) | cobranza-nombres
+P: Cileo cambió los nombres de esta sección y de algunas opciones del menú. Tus datos son los mismos. En algunas tablas y avisos, por ejemplo en las de Pagos y Notas de crédito, todavía puedes leer Cobro: es lo mismo que Cargo.
+TABLA:
+| Antes | Ahora
+| Cobranza (menú) | Facturación y cobranza
+| Cobro, Nuevo cobro | Cargo, Nuevo cargo
+| Contactos (menú) | Directorio
+| Dashboard y Reportes (menú) | dentro de Métricas
+| Suscripción (menú) | Suscripciones, dentro de Administración
+| Pendiente de envío | Programado
+| Pendiente de confirmación | Por confirmar
+| Enviado | Por cobrar, o Vencido si ya pasó su fecha de vencimiento
+| Parcialmente pagado | Por cobrar o Vencido, con Parcial en la columna Pago
+| Cancelación pendiente (del cargo) | Cancelado · en trámite
+| Cancelación no aprobada (del cargo) | Cancelado · rechazada por el SAT
+| Complementos de pago (selector) | Pagos
+| Enviar cobro | Pasar a Por cobrar
+| Confirmar y enviar | Confirmar y pasar a Por cobrar
+| Mover a pendientes de cobro | Aprobar y pasar a Por cobrar
+| Enviar recordatorio (menú del cargo) | Enviar al inquilino
+
+H3: Tabla de cargos y vistas | cobranza-tabla
+P: La tabla de cargos muestra Cargo, Inquilino (con su contrato), Inmueble · Localidades, Propietario, **Periodo**, Fechas (vencimiento y envío), Estado, **Factura**, CFDIs, **Pago**, Total y **Saldo**. Desde preferencias puedes agregar Contrato, Nombre comercial, Estado del inmueble, Conceptos, Tipo de cargo, **Serie · Folio** de la factura principal, **Subtotal** (con descuento), **Impuestos** (con su desglose), Pagado y Último pago. Al hacer clic en el encabezado se ordena por Cargo, Inquilino, Contrato, Inmueble, Propietario, Periodo, Fechas, Estado, Serie · Folio, Total o Saldo. El buscador encuentra un cargo también por el **folio de su factura**.
 LISTA:
+- La columna **Factura** dice en qué va el comprobante: **Sin factura**, **Borrador**, **Borrador con error** (al pasar el cursor ves el motivo), **Timbrada PPD**, **Timbrada PUE**, **En cancelación** o **Cancelada**.
+- La columna **Pago** dice **Sin pago**, **Parcial**, **Pagado** o **Saldado con nota de crédito**.
 - El botón de **preferencias** (ícono de ajustes; al pasar el cursor dice **Preferencias: vistas y columnas**) funciona igual que en Contratos: en **Columnas** eliges cuáles ver, las reordenas y ajustas su ancho, y en **Vistas** guardas esa combinación con su orden y filas por página. Las vistas son de cada usuario.
-- Las tablas de **Complementos de pago** y **Notas de crédito** (selector por tipo de comprobante) tienen sus propias columnas, orden y vistas.
-- Con el menú **Descargar** eliges **CSV** (todas las columnas, con totales fiscales) o **CFDIs** (facturas en XML y PDF dentro de un .zip). Solo se descargan las filas visibles, hasta **100 filas por página**: si tienes más, descarga página por página o acota con filtros.
-- Al descargar CFDIs eliges cómo organizar las carpetas del .zip. Primero decides si la carpeta principal es por **Inquilino** o por **Propietario**, y después qué va dentro: **Contrato y Periodo** (una carpeta por año y mes dentro de cada contrato), solo **Contrato** (todos los periodos de un contrato en una misma carpeta) o nada más (todos los CFDIs del inquilino o del propietario en una misma carpeta). Si agrupas por propietario, los cobros con varios propietarios se guardan en la carpeta del representante común.
+- Las tablas de **Pagos** y **Notas de crédito** (selector por tipo de comprobante) tienen sus propias columnas, orden y vistas. La de Pagos incluye la columna **REP**, que dice si el complemento de ese pago ya está timbrado. Ver [Complementos de pago](#complementos).
+- Con el menú **Descargar** eliges **CSV** (todas las columnas, con totales fiscales) o **CFDIs** (facturas en XML y PDF dentro de un .zip). Solo se descargan las filas visibles, hasta **300 filas por página** (la tabla abre con 50): si tienes más, descarga página por página o acota con filtros.
+- Al descargar CFDIs eliges cómo organizar las carpetas del .zip. Primero decides si la carpeta principal es por **Inquilino** o por **Propietario**, y después qué va dentro: **Contrato y Periodo** (una carpeta por año y mes dentro de cada contrato), solo **Contrato** (todos los periodos de un contrato en una misma carpeta) o nada más (todos los CFDIs del inquilino o del propietario en una misma carpeta). Si agrupas por propietario, los cargos con varios propietarios se guardan en la carpeta del representante común.
 - Dentro del .zip, cada archivo lleva el tipo de comprobante (factura, complemento o nota de crédito) y la serie y el folio del CFDI, en PDF y en XML.
-- Un ícono de envío junto al cobro indica que la **factura se envió como recordatorio**.
+- Un ícono de envío junto al cargo indica que la **factura se envió como recordatorio**.
 - Los botones de la barra (filtros, restablecer filtros, preferencias y descargas) son íconos; al pasar el cursor muestran su nombre.
 
-H3: Acciones de un cobro | cobranza-acciones
-P: Cada cobro abre sus acciones desde el menú de tres puntos. Así se ven sus formularios.
-P: **Nuevo cobro.** Se crea desde Cobranza con el botón **Nuevo cobro**, o desde el contrato. En el paso 1 eliges inquilino, contrato y tipo de cobro; en el paso 2 agregas los conceptos (renta, mantenimiento y los que apliquen) con sus impuestos. Requisito: el contrato debe tener una cuenta de depósito definida.
-SHOT: 08-formulario-de-nuevo-cobro.webp | Formulario de nuevo cobro | app.cileo.io/billings/new
-P: **Aplicar pago.** Registra un pago sobre un cobro. Los campos base siempre aparecen y son obligatorios: Cobro, Fecha de pago, Hora de pago, Importe, Método de pago y Cuenta de depósito. El importe debe ser mayor a cero y no puede exceder el restante del cobro. Otros tres campos se muestran u ocultan, y se vuelven obligatorios, según el método de pago:
+H3: Acciones de un cargo | cobranza-acciones
+P: Cada cargo abre sus acciones desde el menú de tres puntos. Así se ven sus formularios.
+P: **Nuevo cargo.** Se crea desde Facturación y cobranza con el botón **Nuevo cargo**, o desde el contrato. En el paso 1 eliges inquilino, contrato y tipo de cargo; en el paso 2 agregas los conceptos (renta, mantenimiento y los que apliquen) con sus impuestos. Requisito: el contrato debe tener una cuenta de depósito definida.
+SHOT: 08-formulario-de-nuevo-cobro.webp | Formulario de nuevo cargo | app.cileo.io/billings/new
+P: **Aplicar pago.** Registra un pago sobre un cargo. Los campos base siempre aparecen y son obligatorios: Cargo, Fecha de pago, Hora de pago, Importe, Forma de pago y Cuenta de depósito. La fecha la puedes escribir o elegir en el calendario, y la forma de pago viene en **03 Transferencia**, que puedes cambiar. El importe debe ser mayor a cero y no puede exceder el restante del cargo. Otros tres campos se muestran u ocultan, y se vuelven obligatorios, según la forma de pago:
 TABLA:
-| Método de pago (SAT) | Cuenta de origen | Número de rastreo | Comprobante
+| Forma de pago (SAT) | Cuenta de origen | Número de rastreo | Comprobante
 | 01 Efectivo · 99 Por definir | no se muestra | no se muestra | no se muestra
 | 02 Cheque · 03 Transferencia · 27 A satisfacción del acreedor | opcional | opcional | opcional
 | 06 Dinero electrónico | no se muestra | obligatorio | obligatorio
 | Cualquier otro (04 tarjeta de crédito, 28 tarjeta de débito y demás) | obligatorio | obligatorio | obligatorio
-P: El comprobante acepta PDF, PNG o JPG. Al aplicar una **nota de crédito** como pago, el método cambia automáticamente a 17 Compensación y el comprobante lo define la nota, así que no se sube a mano.
-P: **Pago parcial.** Se permiten abonos, salvo que el cobro ya tenga una factura timbrada como PUE (pago en una sola exhibición): en ese caso el saldo restante se liquida en un solo pago. Si la factura sigue en borrador, sí se permiten abonos.
-P: **Enviar cobro.** Además del envío automático, cada cobro tiene la opción **Enviar cobro** para mandarlo de forma individual. Se habilita a partir de su fecha de envío y sigue disponible después, así que también puedes mandar un cobro vencido o uno que no se envió en su día. Antes solo se habilitaba el día exacto de la fecha de envío. Está en el menú de acciones de la tabla y también en el menú del **detalle del cobro**.
+P: El comprobante acepta PDF, PNG o JPG. Al aplicar una **nota de crédito** como pago, la forma de pago cambia automáticamente a 17 Compensación y el comprobante lo define la nota, así que no se sube a mano.
+P: **Pago parcial.** Se permiten abonos, salvo que el cargo ya tenga una factura timbrada como PUE (pago en una sola exhibición): en ese caso el saldo restante se liquida en un solo pago. Si la factura sigue en borrador, sí se permiten abonos.
+P: **Pasar a Por cobrar.** Además del paso automático, un cargo Programado tiene la acción **Pasar a Por cobrar** (antes Enviar cobro). Se habilita a partir de su fecha de envío y sigue disponible después, por si un cargo no pasó en su día. Está en el menú de la tabla y en el del **detalle del cargo**. Si el contrato genera borradores en Automático, en ese momento se crea el borrador de la factura. Si al cargo le falta confirmar algún dato, queda Por confirmar.
+P: **Enviar al inquilino.** Manda por correo la factura o un recordatorio de un cargo que ya está en cobro, vencido o pagado. Eliges el tipo de recordatorio (**Recordatorio de pago**, **Envío de borrador** o **Envío de factura**, o **Estado del cargo**) y ves la previsualización antes de enviar. Si el cargo no tiene correos configurados, primero te pide capturarlos.
 P: **Generar nota de crédito.** Reduce o corrige una factura ya emitida. Eliges el tipo de nota, revisas los datos de facturación y agregas los conceptos con su regla de impuestos; el sistema calcula subtotal e IVA. Si el monto supera la deuda actual, el excedente se convierte en **saldo a favor** del inquilino.
 SHOT: 09-modal-de-generar-nota-de-credito.webp | Modal de generar nota de crédito
-P: **Otras acciones.** Generar factura (emite el CFDI del cobro), Enviar recordatorio (aviso al inquilino que, según el caso, incluye el borrador o la factura), Editar recordatorios (también en cobros ya pagados), Editar cobro y Cancelar cobro. Cuando el cobro ya tiene comprobante, aparecen además Ver factura, Ver borrador y Ver CFDIs para consultarlo o descargarlo. Desde el visor del comprobante también puedes mandarlo al inquilino: **Compartir borrador** si es un borrador, o **Enviar recordatorio** si ya está timbrado.
-P: Para cancelar un pago o un cobro, y para sustituir una factura, revisa [Cancelaciones y respuestas del SAT](#cancelaciones) y [Sustituir una factura](#sustitucion).
+P: **Otras acciones.** Generar factura (emite el CFDI del cargo), Editar recordatorios (también en cargos ya pagados), Editar cargo y Cancelar cargo; en los retroactivos, **Aprobar y pasar a Por cobrar**. El menú muestra solo las que aplican al estado del cargo. Cuando el cargo ya tiene comprobante, aparecen además Ver factura, Ver borrador y Ver CFDIs para consultarlo o descargarlo. Desde el visor del comprobante también puedes mandarlo al inquilino: **Compartir borrador** si es un borrador, o **Enviar recordatorio** si ya está timbrado.
+P: Para cancelar un pago o un cargo, y para sustituir una factura, revisa [Cancelaciones y respuestas del SAT](#cancelaciones) y [Sustituir una factura](#sustitucion).
 
-H3: Timbrar y enviar varios cobros a la vez | operaciones-masivas
-P: En la tabla de cobros puedes **seleccionar varios cobros** con las casillas de cada fila. Arriba aparece una barra con el número de cobros seleccionados y tres acciones:
+H3: Timbrar, enviar y confirmar varios cargos a la vez | operaciones-masivas
+P: En la tabla de cargos puedes **seleccionar varios cargos** con las casillas de cada fila. Arriba aparece una barra con el número de cargos seleccionados y sus acciones:
 LISTA:
-- **Timbrar borradores:** timbra el borrador de factura de cada cobro.
-- **Enviar:** manda cada cobro al inquilino. El botón cambia según lo que elegiste: **Enviar borradores**, **Enviar facturas** o **Enviar facturas - borradores** si mezclas los dos. Antes de enviar se abre **Enviar recordatorio de factura**, donde eliges a quién: **Enviar solo a los restantes** (los inquilinos que aún no recibieron el recordatorio, sin repetir envíos) o **Enviar a todos** (incluye a los que ya lo recibieron). Es el mismo historial que marca el ícono de envío de la tabla.
-- **Descargar:** descarga los CFDIs de los cobros seleccionados.
-P: **Panel de Operaciones.** Cada acción se procesa cobro por cobro en el panel **Operaciones**, abajo a la derecha, con una pestaña por tipo de operación y el resultado de cada cobro (por ejemplo, Factura timbrada o Factura enviada). Si algo queda pendiente, por ejemplo porque recargaste la página, puedes retomarlo con **Reanudar pendientes**.
-P: Si un cobro no puede completar la acción, el panel te dice por qué y los demás siguen. Los casos más comunes:
+- **Timbrar borradores:** timbra el borrador de factura de cada cargo.
+- **Enviar:** manda cada cargo al inquilino. El botón cambia según lo que elegiste: **Enviar borradores**, **Enviar facturas** o **Enviar facturas - borradores** si mezclas los dos. Antes de enviar se abre **Enviar recordatorio de factura**, donde eliges a quién: **Enviar solo a los restantes** (los inquilinos que aún no recibieron el recordatorio, sin repetir envíos) o **Enviar a todos** (incluye a los que ya lo recibieron). Es el mismo historial que marca el ícono de envío de la tabla.
+- **Descargar:** descarga los CFDIs de los cargos seleccionados.
+- **Confirmar tipo de cambio:** solo en la pestaña **Por confirmar**, para cargos en dólares. Eliges **Tasa de cada cargo** (la que ya trae cada uno) o **Tasa nueva** (un mismo tipo de cambio y su fecha para todos; Cileo sugiere el último publicado). Antes de confirmar, una tabla te dice qué pasará con cada cargo: si el tipo de cambio era lo único pendiente, el cargo se confirma y **se envía al inquilino** (**Confirmar y enviar**; el envío no se puede deshacer); si le falta confirmar algo más, solo se guarda el tipo de cambio y sigue Por confirmar; y si no se puede, dice por qué.
+P: **Panel de Operaciones.** Cada acción se procesa cargo por cargo en el panel **Operaciones**, abajo a la derecha, con una pestaña por tipo de operación y el resultado de cada cargo (por ejemplo, Factura timbrada o Factura enviada). Si algo queda pendiente, por ejemplo porque recargaste la página, puedes retomarlo con **Reanudar pendientes**.
+P: Si un cargo no puede completar la acción, el panel te dice por qué y los demás siguen. Los casos más comunes:
 LISTA:
-- No se timbra un cobro **cancelado o en proceso de cancelación**, uno sin borrador o uno que ya tiene factura timbrada.
-- Un borrador **PUE** no se timbra mientras el cobro no esté pagado: registra primero el pago.
-- No se envía un cobro sin correos de notificación configurados, ni uno que no tenga borrador ni factura timbrada. Un cobro que ya está en cola para enviarse no se manda dos veces.
+- No se timbra un cargo **cancelado o en proceso de cancelación**, uno sin borrador o uno que ya tiene factura timbrada.
+- Un borrador **PUE** no se timbra mientras el cargo no esté pagado: registra primero el pago.
+- No se envía un cargo sin correos de notificación configurados, ni uno que no tenga borrador ni factura timbrada. Un cargo que ya está en cola para enviarse no se manda dos veces.
 P: Timbrar y enviar requieren permiso de edición; descargar no.
 
-H3: Registrar un pago a varios cobros | pago-varios-cobros
-P: Cuando un inquilino paga varios cobros con un solo depósito, en Cobranza usa el botón **Registrar pago** (junto a Nuevo cobro). Capturas el pago una vez y lo repartes entre los cobros.
+H3: Registrar un pago a varios cargos | pago-varios-cobros
+P: Cuando un inquilino paga varios cargos con un solo depósito, en Facturación y cobranza usa el botón **Registrar pago** (junto a Nuevo cargo). Capturas el pago una vez y lo repartes entre los cargos.
 LISTA:
-- Capturas **Importe**, método de pago y los demás datos del pago, con las mismas reglas por método que en Aplicar pago. La cuenta de depósito se toma del contrato de los cobros.
-- Buscas los cobros por folio o contrato y los agregas. Cada opción muestra propietario, contrato y periodo; la lista se ordena del más antiguo al más reciente.
-- Todos los cobros deben ser **del mismo inquilino y en la misma moneda**, hasta **50 cobros** por pago. Los cobros retroactivos no entran aquí: se pagan desde su propio menú.
-- En **Asignación** ves el saldo pendiente de cada cobro y el **Monto a aplicar**. El importe se reparte del cobro más antiguo al más reciente; **Redistribuir** vuelve a repartirlo y **Liquidar saldos** ajusta el importe a la suma de los saldos (verifica que coincida con el depósito). El resumen muestra lo asignado y lo que queda **Por asignar**.
-- Un cobro con factura **PUE** timbrada solo recibe el pago si el monto cubre su saldo completo.
-- Si ya elegiste cobros **PPD timbrados**, solo puedes combinarlos con otros PPD timbrados.
-P: **Complemento único.** Con dos o más cobros puedes activar **Generar complemento único**: se emite un solo complemento de pago que relaciona todos los cobros. Requiere que todas las facturas estén timbradas, sean PPD y tengan los mismos datos fiscales del emisor; si un cobro no cumple, el selector te dice por qué. Sin esta opción, cada cobro registra su propio pago. Si el pago de algún cobro no se pudo registrar, el resultado lo indica y puedes reintentarlo.
+- Capturas **Importe**, forma de pago (viene en Transferencia) y los demás datos del pago, con las mismas reglas por forma de pago que en Aplicar pago. La cuenta de depósito se toma del contrato de los cargos.
+- Buscas los cargos por folio o contrato y los agregas. Cada opción muestra propietario, contrato y periodo; la lista se ordena del más antiguo al más reciente.
+- Todos los cargos deben ser **del mismo inquilino y en la misma moneda**, hasta **50 cargos** por pago. Los cargos retroactivos no entran aquí: se pagan desde su propio menú.
+- En **Asignación** ves el saldo pendiente de cada cargo y el **Monto a aplicar**. El importe se reparte del cargo más antiguo al más reciente; **Redistribuir** vuelve a repartirlo y **Liquidar saldos** ajusta el importe a la suma de los saldos (verifica que coincida con el depósito). El resumen muestra lo asignado y lo que queda **Por asignar**.
+- Un cargo con factura **PUE** timbrada solo recibe el pago si el monto cubre su saldo completo.
+- Si ya elegiste cargos **PPD timbrados**, solo puedes combinarlos con otros PPD timbrados.
+P: **Complemento único.** Con dos o más cargos puedes activar **Generar complemento único**: se emite un solo complemento de pago que relaciona todos los cargos. Requiere que todas las facturas estén timbradas, sean PPD y tengan los mismos datos fiscales del emisor; si un cargo no cumple, el selector te dice por qué. Sin esta opción, cada cargo registra su propio pago. Si el pago de algún cargo no se pudo registrar, el resultado lo indica y puedes reintentarlo.
 
 H3: Panel de filtros | filtros
-P: El botón de filtros abre el panel de **Filtros dinámicos**: Fecha (año y mes, o un rango personalizado), Inmueble, Estado del contrato, Contrato, Tipo de localidad, Propietario e Inquilino. El mismo panel aplica en Cobranza, Dashboard y Reportes.
+P: El botón de filtros abre el panel de **Filtros dinámicos**: Fecha (año y mes, o un rango personalizado), Inmueble, Estado del contrato, Contrato, Tipo de localidad, Propietario e Inquilino. El mismo panel aplica en Facturación y cobranza, Dashboard y Reportes.
+P: **En Facturación y cobranza** hay dos fechas independientes: **Periodo** (el periodo de renta del cargo) y **Envío** (su fecha de envío). Cada una se abre por separado, muestra junto a su nombre lo que tiene filtrado y acepta año y mes o un rango con sus dos fechas; si usas las dos, se aplican juntas. Además puedes filtrar por Estado del cargo, Tipo de cargo (renta o mantenimiento), Emisor, Moneda, Factura, Pago y, en la pestaña Por confirmar, Motivo.
 SHOT: 10-panel-de-filtros-dinamicos.webp | Panel de filtros dinámicos | | max-width:420px
 
 DIVISOR: Facturación
@@ -288,61 +322,61 @@ DIVISOR: Facturación
 SECCION: facturacion
 KICKER: 05 · Facturación
 H2: Facturación (CFDI)
-INTRO: Las facturas se generan ligadas a los cobros y a su periodo, para que lo facturado corresponda con lo cobrado.
+INTRO: Las facturas se generan ligadas a los cargos y a su periodo, para que lo facturado corresponda con lo cobrado.
 LISTA:
 - **Borrador de factura:** versión preliminar para revisar antes de emitir, o sea antes de timbrar en definitiva.
 - **Requisito para facturar:** tener capturados los datos fiscales del emisor (RFC, régimen y certificados) en [Datos Fiscales](#datos-fiscales).
 - El **XML** de las facturas emitidas se puede descargar, igual que el PDF.
-P: Qué método de pago y qué uso de CFDI corresponden a tu operación conviene validarlo con tu contador.
+P: Qué método de pago (PUE o PPD), qué forma de pago y qué uso de CFDI corresponden a tu operación conviene validarlo con tu contador. Si el método es PPD, la forma de pago de la factura es "A definir".
 
 H3: Complementos de pago | complementos
 P: Cuando una factura se emite como **PPD** (pago en parcialidades o diferido), cada pago que recibes se ampara con un **complemento de pago**: un CFDI aparte que acredita ese abono contra la factura original.
-P: En Cobranza, el selector por tipo de comprobante te deja ver los **Complementos** con sus propias columnas. Si el pago llega en una moneda distinta a la de la factura, el complemento se emite con la equivalencia que capturaste al registrar el pago.
+P: En Facturación y cobranza, el selector por tipo de comprobante tiene la opción **Pagos**, con cada pago recibido y su complemento. La columna **REP** (recibo electrónico de pago, otro nombre del complemento) dice **Timbrado**, **Pendiente** si todavía no se timbra, o **No aplica** cuando la factura es PUE, el cargo no tiene factura vigente o el pago se canceló. Si el pago llega en una moneda distinta a la de la factura, el complemento se emite con la equivalencia que capturaste al registrar el pago.
 P: Las facturas **PUE** (pago en una sola exhibición) no llevan complemento: se liquidan en una sola exhibición.
-P: En el menú de cada pago, **Ver complemento de pago** abre el complemento para consultarlo o descargarlo. Para pagar varios cobros con un solo complemento, ver [Registrar un pago a varios cobros](#pago-varios-cobros).
+P: En el menú de cada pago, **Ver complemento de pago** abre el complemento para consultarlo o descargarlo. Para pagar varios cargos con un solo complemento, ver [Registrar un pago a varios cargos](#pago-varios-cobros).
 P: **Si el complemento no se timbra al momento.** Si al registrar un pago su complemento no se puede timbrar en ese momento, el pago queda registrado igual y Cileo vuelve a intentar el timbrado del complemento por su cuenta. Mientras el complemento sigue pendiente, ese pago no se puede cancelar. Si pasa tiempo y el complemento no aparece, escribe a soporte.
 
 H3: Cancelaciones y respuestas del SAT | cancelaciones
 P: **Cancelar un pago.** Desde el menú del pago, **Cancelar pago**. Si el pago tiene complemento timbrado, se envía al SAT la solicitud de cancelación y el pago queda en proceso de cancelación. Iniciar el trámite no garantiza la cancelación: el SAT puede aceptarla o rechazarla, y el estatus se ve en Cileo. Reglas:
 LISTA:
 - Solo se puede cancelar el pago más reciente; cancela primero los posteriores.
-- Los pagos de un cobro retroactivo no se cancelan: primero usa la acción **Mover a pendientes de cobro** del menú de ese cobro, en la pestaña Retroactivos.
-- Si la factura del cobro es PUE y el pago no tiene complemento, Cancelar pago aparece bloqueado: lo que procede es cancelar la factura, no el pago. Escribe a soporte.
-- No se puede cancelar si el cobro ya está cancelado o en proceso de cancelación, o si hay otra cancelación de pago en curso.
+- Los pagos de un cargo retroactivo no se cancelan: primero usa la acción **Aprobar y pasar a Por cobrar** del menú de ese cargo, en la pestaña Retroactivos.
+- Si la factura del cargo es PUE y el pago no tiene complemento, Cancelar pago aparece bloqueado: lo que procede es cancelar la factura, no el pago. Escribe a soporte.
+- No se puede cancelar si el cargo ya está cancelado o en proceso de cancelación, o si hay otra cancelación de pago en curso.
 - Los pagos cancelados se pueden mostrar u ocultar en la tabla de pagos.
 - Si el pago ya fue sustituido por otro, Cancelar pago solicita la cancelación de su complemento con el motivo 01 y el pago sustituto se aplica cuando el SAT la acepta. Ver [Sustituir un pago](#sustitucion-pago).
-P: **Cancelar un cobro.** La acción **Cancelar cobro** pide un motivo: 01 Comprobante emitido con errores con relación, 02 Comprobante emitido con errores sin relación, o 03 No se llevó a cabo la operación. El motivo 01 solo procede si ya hay un cobro timbrado que lo sustituye. Si el cobro tiene factura timbrada, se solicita la cancelación al SAT y el cobro queda en Cancelación pendiente hasta su respuesta; la aceptación no está garantizada.
-P: No se puede cancelar un cobro que tenga complementos de pago activos (hay que cancelarlos uno por uno primero) ni uno con una nota de crédito activa: cancela primero la nota (ver [Notas de crédito](#notas-credito)). Las notas de crédito canceladas ya no cuentan.
-P: **Si el SAT rechaza una cancelación.** En el menú del pago, o del cobro cuando queda en Cancelación no aprobada, aparecen **Reintentar cancelación**, que vuelve a solicitarla al SAT, y una acción para dejarlo activo: en el pago se llama **Marcar como vigente** (antes Revertir cancelación) y en el cobro, **Revertir cancelación**. Las dos piden confirmación. Si no ves la acción, escribe a soporte.
+P: **Cancelar un cargo.** La acción **Cancelar cargo** pide un motivo: 01 Comprobante emitido con errores con relación, 02 Comprobante emitido con errores sin relación, o 03 No se llevó a cabo la operación. El motivo 01 solo procede si ya hay un cargo timbrado que lo sustituye. Si el cargo tiene factura timbrada, se solicita la cancelación al SAT y el cargo queda como **Cancelado · en trámite** hasta su respuesta; la aceptación no está garantizada.
+P: No se puede cancelar un cargo que tenga complementos de pago activos (hay que cancelarlos uno por uno primero) ni uno con una nota de crédito activa: cancela primero la nota (ver [Notas de crédito](#notas-credito)). Las notas de crédito canceladas ya no cuentan.
+P: **Si el SAT rechaza una cancelación.** En el menú del pago, o del cargo cuando queda como Cancelado · rechazada por el SAT, aparecen **Reintentar cancelación**, que vuelve a solicitarla al SAT, y una acción para dejarlo activo: en el pago se llama **Marcar como vigente** (antes Revertir cancelación) y en el cargo, **Revertir cancelación**. Las dos piden confirmación. Si no ves la acción, escribe a soporte.
 
 H3: Notas de crédito: cancelar y sustituir | notas-credito
-P: Las notas de crédito de un cobro se ven en el selector **Notas de crédito** de Cobranza y en el visor del cobro (Ver CFDIs), agrupadas con su factura. Cada una muestra su estado: **Activa**, **Cancelación pendiente**, **Cancelación no aprobada** o **Cancelada**. Las canceladas se ocultan; actívalas con **Mostrar canceladas**.
-P: **Cancelar una nota de crédito.** Desde su menú, o desde el visor del cobro, usa **Cancelar nota de crédito** y elige el motivo. Se solicita la cancelación al SAT, que puede aceptarla o rechazarla:
+P: Las notas de crédito de un cargo se ven en el selector **Notas de crédito** de Facturación y cobranza y en el visor del cargo (Ver CFDIs), agrupadas con su factura. Cada una muestra su estado: **Activa**, **Cancelación pendiente**, **Cancelación no aprobada** o **Cancelada**. Las canceladas se ocultan; actívalas con **Mostrar canceladas**.
+P: **Cancelar una nota de crédito.** Desde su menú, o desde el visor del cargo, usa **Cancelar nota de crédito** y elige el motivo. Se solicita la cancelación al SAT, que puede aceptarla o rechazarla:
 LISTA:
 - Mientras el SAT responde, la nota queda en Cancelación pendiente y su acción es **Comprobar cancelación**.
 - Si el SAT la rechaza, la nota sigue activa y puedes usar **Reintentar cancelación**.
 - Solo se cancelan notas timbradas. Si la nota se aplicó como pago, cancela primero ese pago.
-- Una nota cancelada deja de contar en los saldos del cobro.
+- Una nota cancelada deja de contar en los saldos del cargo.
 P: **Sustituir una nota de crédito.** Al generar una nota nueva, activa **Sustitución de las notas de crédito previas** y elige la nota a sustituir (del mismo tipo). La nueva queda relacionada con la anterior y la sustituida se cancela sola ante el SAT con el motivo 01; si esa cancelación no se completa, Cileo te avisa para que la canceles a mano con el motivo 01. Una nota sustituida ya no se puede aplicar como pago: usa la nueva.
 P: Qué tipo de nota y qué motivo corresponden a tu caso lo valida tu contador.
 
 H3: Sustituir una factura | sustitucion
-P: Al generar la factura de un cobro nuevo, o en su borrador, activa **Sustitución de los CFDI previos** y elige en **CFDIs a sustituir** las facturas anteriores. Es la vía para corregir una factura ya timbrada emitiendo una nueva que la reemplaza.
+P: Al generar la factura de un cargo nuevo, o en su borrador, activa **Sustitución de los CFDI previos** y elige en **CFDIs a sustituir** las facturas anteriores. Es la vía para corregir una factura ya timbrada emitiendo una nueva que la reemplaza.
 LISTA:
 - No se puede sustituir una factura con notas de crédito activas, complementos de pago activos o CFDI relacionados; el selector indica el motivo.
-- El cobro sustituido muestra el aviso de que fue sustituido, con enlace al nuevo, un ícono en la tabla y el estatus de factura **Sustituido**, disponible también en el filtro. Ver facturas muestra las dos.
-- Un cobro sustituido solo se cancela con el motivo 01, ligado al CFDI que lo sustituye.
-- Si un cobro sustituyó a otro que ya se canceló, no se puede cancelar: emite un nuevo cobro que lo sustituya.
+- El cargo sustituido muestra el aviso de que fue sustituido, con enlace al nuevo, un ícono en la tabla y el estatus de factura **Sustituido**, disponible también en el filtro. Ver facturas muestra las dos.
+- Un cargo sustituido solo se cancela con el motivo 01, ligado al CFDI que lo sustituye.
+- Si un cargo sustituyó a otro que ya se canceló, no se puede cancelar: emite un nuevo cargo que lo sustituya.
 P: Qué motivo y qué tipo de relación corresponden a tu caso lo valida tu contador.
 
 H3: Sustituir un pago (complemento de pago) | sustitucion-pago
 P: Si registraste un pago con datos equivocados y su **complemento de pago ya está timbrado**, puedes corregirlo emitiendo un complemento nuevo que sustituye al anterior, en lugar de solo cancelarlo.
-P: **Un pago.** En el menú del pago usa **Sustituir pago** y captura el pago correcto. Se emite el complemento nuevo y se solicita al SAT la cancelación del anterior. Si no es el último pago del cobro, el monto, la fecha y la moneda no se pueden cambiar; sí puedes corregir el método de pago, las cuentas y la referencia. La opción aparece solo en pagos con complemento timbrado y vigente, que no se aplicaron con una nota de crédito ni forman parte de un complemento único.
+P: **Un pago.** En el menú del pago usa **Sustituir pago** y captura el pago correcto. Se emite el complemento nuevo y se solicita al SAT la cancelación del anterior. Si no es el último pago del cargo, el monto, la fecha y la moneda no se pueden cambiar; sí puedes corregir la forma de pago, las cuentas y la referencia. La opción aparece solo en pagos con complemento timbrado y vigente, que no se aplicaron con una nota de crédito ni forman parte de un complemento único.
 P: **Uno o varios complementos desde Agregar pago.** Al agregar un pago, activa **Sustitución de pagos previos** y elige en **Sustituir complementos de pago** los complementos que reemplaza, empezando por el más reciente. El nuevo queda relacionado con ellos (tipo de relación 04). Así se sustituyen también varios complementos con uno solo.
 LISTA:
 - Cuando el pago sustituye a varios complementos, Cileo timbra el complemento sustituto y te pide **cancelar a mano cada complemento original** desde **Cancelar pago**, uno a la vez y del más reciente al más antiguo. La cancelación va con el motivo 01.
 - El pago sustituto **se aplica cuando el SAT acepta la cancelación** de todos los complementos originales.
-- Mientras una sustitución está en curso, ese cobro no recibe otros pagos.
+- Mientras una sustitución está en curso, ese cargo no recibe otros pagos.
 - La cancelación de un complemento original no se puede revertir, porque su sustituto ya está timbrado.
 - En la tabla de pagos y en el visor de complementos, un ícono indica la relación: **Sustituido por** el pago que lo reemplaza, o **Sustituye a** los complementos que reemplazó.
 P: Qué motivo y qué tipo de relación corresponden a tu caso lo valida tu contador.
@@ -360,9 +394,10 @@ PASO: Tareas por estatus | Requiere identificar, Requiere aviso, Cumplidos, Venc
 PASO: Operaciones | Propietario, contrato, inquilino, renta, fecha límite y estado.
 PASO: Acción | El botón Identificar inicia el flujo de cumplimiento.
 P: **Flujo de una tarea.** En cada tarea tienes además Descargar documentos, Descargar XML y Descargar comprobante. En **Subir comprobante** cargas el acuse como **un solo archivo PDF**.
+P: **Documentos de personas morales.** A un inquilino persona moral ya no se le pide la Identificación oficial entre sus documentos. Los que ya habías cargado se conservan.
 STEPPER: Identificar > Generar y descargar el XML > Subir el comprobante > Completado
 P: **Analizar contratos.** En la tabla de reportes, el botón **Analizar contratos** revisa los pagos de renta cobrados en los últimos 6 meses cerrados (hasta el mes pasado) y genera los avisos e identificaciones que correspondan al mes actual, sin esperar al análisis automático. Al confirmar en **¿Generar avisos?** te dice cuántos reportes se generaron, o que no hay contratos nuevos por analizar. Si ya hay un análisis en curso, inténtalo de nuevo en unos minutos.
-P: **Generar el XML.** Al generar el XML eliges el **instrumento monetario** de cada pago (Cileo propone uno según el método de pago). Si la renta se cobró en otra moneda, las vistas del reporte muestran el monto en esa moneda junto a su equivalente en MXN.
+P: **Generar el XML.** Al generar el XML eliges el **instrumento monetario** de cada pago (Cileo propone uno según la forma de pago). Si la renta se cobró en otra moneda, las vistas del reporte muestran el monto en esa moneda junto a su equivalente en MXN.
 P: **Cancelar un reporte.** Al cancelar, Cileo te muestra antes qué se afecta: si el contrato tiene varios propietarios, se cancelan los reportes de **todos los propietarios del mismo contrato y periodo**, con el porcentaje de cada uno. Si es un aviso, el período PLD del contrato regresa al aviso anterior y las operaciones posteriores se vuelven a acumular (si no hay avisos previos, se acumulan otra vez las de los últimos 6 meses). Si existe un **aviso posterior activo**, ya no se bloquea la cancelación: aparece una advertencia de que el aviso posterior puede quedar con un cálculo incorrecto, porque su acumulación partió de ese período. La cancelación no se puede deshacer.
 P: El Dashboard muestra la tasa de cumplimiento PLD, los contratos con PLD vencido, los próximos a vencer y los inquilinos con documentos faltantes.
 NOTA: Cileo te ayuda a gestionar las tareas y la documentación de PLD, pero **completar una tarea en Cileo no confirma la presentación ante la autoridad ni garantiza el cumplimiento**; valida tus obligaciones con tu asesor. El módulo no está incluido en el plan Básico. Si no ves la sección PLD, escribe a soporte.
@@ -370,27 +405,30 @@ NOTA: Cileo te ayuda a gestionar las tareas y la documentación de PLD, pero **c
 SECCION: reportes
 KICKER: 07 · Análisis
 H2: Reportes
-INTRO: Reportes para análisis y revisión contable. Se filtran con el mismo panel de filtros del resto del sistema.
+INTRO: Reportes para análisis y revisión contable. Están en el menú **Métricas**. Se filtran con el mismo panel de filtros del resto del sistema.
 SHOT: 12-seccion-de-reportes.webp | Sección de Reportes | app.cileo.io/reports
 LISTA:
-- **Estado de cuenta:** cobros, pagos y saldos de un inquilino, contrato o propietario en un periodo. Al generarlo eliges el inquilino, el tipo (**Consolidado** o **Por contrato**) y, si quieres, un **Período de inicio** y un **Período final** por año y mes. Sin período sale todo el historial; con solo el año, el año completo; con año y mes, ese mes. El período no puede terminar después del mes en curso. También se puede generar para un contrato que no tiene activa la generación automática de cobros: Cileo te avisa que pueden faltar cobros, así que genera antes los que correspondan hasta la fecha.
-- **Cobranza y morosidad:** incluye la sección **Movimientos del período**, con cada cobro emitido y cada pago recibido en el periodo (fecha, inmueble, inquilino, contrato y monto).
+- **Estado de cuenta:** cargos, pagos y saldos de un inquilino, contrato o propietario en un periodo. Al generarlo eliges el inquilino, el tipo (**Consolidado** o **Por contrato**) y, si quieres, un **Período de inicio** y un **Período final** por año y mes. Sin período sale todo el historial; con solo el año, el año completo; con año y mes, ese mes. El período no puede terminar después del mes en curso. También se puede generar para un contrato que no tiene activa la generación automática de cargos: Cileo te avisa que pueden faltar cargos, así que genera antes los que correspondan hasta la fecha.
+- **Cobranza y morosidad:** incluye la sección **Movimientos del período**, con cada cargo emitido y cada pago recibido en el periodo (fecha, inmueble, inquilino, contrato y monto).
+- **Cargos del periodo:** lo que emitiste en un mes. Agrupa los cargos por propietario, separados por moneda, con subtotal, impuestos, total, estatus y saldo, y resume lo emitido, lo cobrado a la fecha y el saldo. Al final enlista los **contratos vigentes sin cargo en el periodo** y la razón: por ejemplo, que la generación automática está apagada o que a ese contrato no le toca cargo ese mes. Cobrado, saldo y vencido se calculan al momento de generar el reporte.
+- **Cobranza efectuada:** los pagos que entraron en un mes, aunque correspondan a cargos de meses anteriores. Agrupa por moneda, propietario e inmueble, con ingreso, impuestos, retenciones, cobrado y forma de pago; separa lo del mes de lo de meses anteriores, suma por cuenta de depósito y señala los pagos PPD que todavía no tienen complemento.
 - **Estatus de contratos.**
 - **Fiscales de propietario.**
 - **Stacking plan y rent roll:** por inmueble y a una **fecha de corte**, el plano de ocupación por nivel (stacking plan) y la relación de rentas por contrato (rent roll), con localidades, ocupación, superficie y renta mensual en MXN. Se genera desde su pestaña en Reportes con **Generar reporte**: eliges el inmueble, la fecha de corte (de entrada, hoy), el formato del PDF (con fondos de color, o solo líneas y texto) y si incluye la fotografía del inmueble en la portada. El PDF se descarga al terminar y queda en la tabla de esa pestaña, de donde también se puede eliminar.
-P: Los reportes se generan en PDF con vista previa. Al generarlos puedes activar **Ahorro de tinta**, que genera el PDF con menos color y sin fondos decorativos, pensado para imprimir.
+P: **Generar Cargos del periodo o Cobranza efectuada.** En su pestaña, con **Generar reporte**, eliges el año y el mes (hasta el mes actual) y, si quieres, un propietario, un inmueble y el tipo de cargo. En Cargos del periodo también decides si incluyes los cargos cancelados, que de entrada no salen.
+P: Los reportes se generan en PDF con vista previa. Al generarlos puedes activar **Ahorro de tinta**, que genera el PDF con menos color y sin fondos decorativos, pensado para imprimir. Desde la vista previa, **Compartir reporte** lo manda por correo.
 
 DIVISOR: Directorio y administración
 
 SECCION: contactos
 KICKER: 08 · Directorio
-H2: Contactos
-INTRO: El directorio de inquilinos y propietarios, con sus datos de identificación y contacto.
-SHOT: 13-lista-de-contactos.webp | Lista de Contactos | app.cileo.io/contacts
+H2: Directorio
+INTRO: El directorio de inquilinos y propietarios, con sus datos de identificación y contacto. En el menú se llamaba Contactos.
+SHOT: 13-lista-de-contactos.webp | Directorio de inquilinos y propietarios | app.cileo.io/contacts
 LISTA:
 - **Alta:** usa Nuevo inquilino o Nuevo propietario según corresponda.
 - **Propietario:** dueño del inmueble, a quien pertenece la renta y, cuando aplica, a cuyo nombre se factura.
-- **Inquilino:** quien renta y recibe los cobros y las facturas. Puede ser persona física o moral.
+- **Inquilino:** quien renta y recibe los cargos y las facturas. Puede ser persona física o moral.
 - **Gestión:** puedes agregar notas, editar o marcar como inactivo para conservar el historial.
 - **Columnas y vistas:** con el botón de preferencias eliges las columnas de la tabla (nombre, tipo, RFC, tipo de persona, correo) y las de la subtabla de personas de contacto (nombre, rol, teléfono, correo y estado), y las guardas como una Vista.
 
@@ -398,7 +436,7 @@ SECCION: usuarios
 KICKER: 09 · Administración
 H2: Usuarios y permisos
 INTRO: En Administración, la sección **Usuarios** permite dar de alta a las personas de tu equipo con el botón Nuevo usuario. Cada usuario tiene un **rol** que define sus permisos.
-P: Lo que cada quien ve depende de ese rol: algunas secciones, como Administración y Suscripción, solo las ve el administrador. Además, ciertas funciones dependen del plan contratado o de su habilitación en tu cuenta.
+P: Lo que cada quien ve depende de ese rol: algunas secciones, como Administración y Suscripciones, solo las ve el administrador. Además, ciertas funciones dependen del plan contratado o de su habilitación en tu cuenta.
 P: Si no puedes entrar o no ves una sección, revisa tus permisos con el administrador de tu cuenta.
 P: Las tablas de Administración (Usuarios, Datos Fiscales, Cuentas e Impuestos) también tienen el botón de preferencias para elegir columnas, ordenarlas y guardar vistas, y se ordenan desde el encabezado.
 
@@ -410,7 +448,7 @@ SHOT: 14-datos-fiscales.webp | Datos Fiscales | app.cileo.io/admin/fiscal-data
 LISTA:
 - **Información fiscal:** RFC, nombre o razón social, tipo de persona, régimen fiscal, código postal y correo de facturación.
 - **Dirección fiscal:** se captura al activar el interruptor Completar dirección fiscal.
-- **Facturación y certificados:** al activar Completar facturación y certificados capturas los archivos .cer y .key, la contraseña del CSD, la opción Enviar copia de facturas por correo y los correos adicionales.
+- **Facturación y certificados:** al activar Completar facturación y certificados capturas los archivos .cer y .key, la contraseña del CSD, la opción Enviar copia de facturas por correo y los correos adicionales. Cada correo adicional se agrega como una etiqueta al escribir una coma o presionar Enter, y se quita con su equis; también puedes pegar una lista completa. Si un correo no es válido o ya estaba en la lista, Cileo te lo dice.
 P: La dirección y los certificados son opcionales al guardar, pero **sin certificados no se pueden timbrar facturas**. Después de guardar el CSD, el interruptor de facturación y certificados queda fijo.
 P: **Asignar folio al timbrar.** En el bloque de facturación puedes activar **Asignar folio al timbrar**: los borradores de factura usan una numeración provisional (serie FB) y el folio definitivo se asigna en el momento de timbrar, así los folios quedan en el orden en que se timbran las facturas. La tabla de Datos Fiscales muestra en la columna **Serie de borradores** si está **Activa** o **Inactiva** para cada emisor.
 NOTA: Unos datos fiscales en uso por contratos activos no pueden eliminarse mientras sigan asociados. Si necesitas corregir un dato y no puedes editarlo, escribe a soporte.
@@ -418,7 +456,7 @@ NOTA: Unos datos fiscales en uso por contratos activos no pueden eliminarse mien
 SECCION: cuentas
 KICKER: 11 · Administración
 H2: Cuentas
-INTRO: En Administración, **Cuentas** guarda las cuentas bancarias y sus cotitulares. Son las que después se eligen como **cuenta de depósito** en los contratos, y por eso un contrato necesita una cuenta definida para poder generar cobros.
+INTRO: En Administración, **Cuentas** guarda las cuentas bancarias y sus cotitulares. Son las que después se eligen como **cuenta de depósito** en los contratos, y por eso un contrato necesita una cuenta definida para poder generar cargos.
 
 SECCION: impuestos
 KICKER: 12 · Administración
@@ -460,7 +498,7 @@ LISTA:
 P: **Para qué perfil es cada plan.** Básico, para propietarios independientes, rentas individuales y primeras inversiones. En crecimiento, para habitacional, locales y carteras pequeñas. Profesional, para edificios, retail, uso mixto y administración profesional. Corporativa, para fondos, corporativos y portafolios multiciudad.
 
 H3: Administrar tu suscripción | suscripcion
-P: Si en tu cuenta aparece **Suscripción** y dentro **Administrar suscripción**, desde ahí puedes hacer cuatro cosas. La sección se habilita por cuenta y solo la ve el administrador; si no aparece, pídesela a tu administrador o escribe a soporte.
+P: Si en el menú **Administración** aparece **Suscripciones** y dentro **Administrar suscripción**, desde ahí puedes hacer cuatro cosas. La sección se habilita por cuenta y solo la ve el administrador; si no aparece, pídesela a tu administrador o escribe a soporte.
 LISTA:
 - **Cambiar de plan:** mejora o reduce tu plan. Ves una vista previa antes de confirmar y, si algo impide el cambio, se explica el motivo.
 - **Cambiar método de pago:** débito automático con tarjeta, incluso una tarjeta guardada, o pago manual por transferencia. El cambio aplica al terminar el periodo que ya pagaste.
@@ -488,7 +526,7 @@ KICKER: Referencia
 H2: Próximamente
 INTRO: Funciones anunciadas que todavía no están disponibles. No hay fechas de lanzamiento.
 LISTA:
-- **IA aplicada a la operación:** automatizar consultas y lectura inteligente de información, con patrones y alertas entre contratos y cobros.
+- **IA aplicada a la operación:** automatizar consultas y lectura inteligente de información, con patrones y alertas entre contratos y cargos.
 - **Facturación automática** según pagos, ajustes o descuentos.
 - **Pagos en efectivo** de tus inquilinos en tiendas afiliadas (OXXO, 7-Eleven, farmacias), además de tarjeta y transferencia centralizadas. Se refiere a la cobranza de rentas, no al pago de tu suscripción.
 - **Sincronización con portales** comerciales de colocación de inmuebles.
@@ -502,7 +540,8 @@ INTRO: Vocabulario oficial de la plataforma. Cada término usa el nombre con el 
 GCAT: La plataforma y conceptos base
 TERMINO: Cileo | Plataforma para administrar arrendamiento inmobiliario: centraliza contratos, cobranza, facturación y cumplimiento PLD en un solo lugar, con información trazable.
 TERMINO: Portafolio | El conjunto total de inmuebles que administras dentro de tu cuenta. Los reportes y el Dashboard pueden filtrarse para ver todo el portafolio o una parte.
-TERMINO: Dashboard -> Dashboard | Pantalla de inicio con los indicadores clave: ingresos, ocupación, morosidad y estatus de cumplimiento en una sola vista.
+TERMINO: Dashboard -> Dashboard | Pantalla con los indicadores clave: ingresos, ocupación, morosidad y estatus de cumplimiento en una sola vista. Está en el menú Métricas.
+TERMINO: Métricas | Menú que reúne Reportes y Dashboard.
 TERMINO: Cuenta | El espacio de trabajo de tu organización dentro de Cileo, donde viven tus inmuebles, contratos y usuarios.
 TERMINO: Suscripción -> Planes | El plan contratado que habilita el uso de Cileo (Básico, En crecimiento, Profesional o Corporativa), definido por el número de **contratos activos**.
 TERMINO: Prueba (30 días) -> Planes | Periodo de evaluación sin costo, disponible una sola vez por cuenta y solo en los planes En crecimiento y Profesional.
@@ -512,12 +551,12 @@ TERMINO: Información fiscal (suscripción) -> Administrar suscripción | Los da
 GCAT: Personas y accesos
 TERMINO: Usuario -> Usuarios | Persona con acceso a Cileo dentro de tu cuenta. Se administra desde Administración y luego Usuarios.
 TERMINO: Rol -> Usuarios | Nivel de permisos de un usuario. Define qué puede ver y hacer; por ejemplo, quién solo consulta y quién puede editar o administrar.
-TERMINO: Propietario -> Contactos | Dueño de uno o varios inmuebles. Es a quien pertenece la renta y, cuando aplica, a cuyo nombre se emiten las facturas.
-TERMINO: Inquilino -> Contactos | Persona física o moral que renta un inmueble bajo un contrato. Es quien recibe los cobros y las facturas.
-TERMINO: Contacto -> Contactos | Registro de una persona u organización (propietario, inquilino u otro) con sus datos de identificación y contacto.
+TERMINO: Propietario -> Directorio | Dueño de uno o varios inmuebles. Es a quien pertenece la renta y, cuando aplica, a cuyo nombre se emiten las facturas.
+TERMINO: Inquilino -> Directorio | Persona física o moral que renta un inmueble bajo un contrato. Es quien recibe los cargos y las facturas.
+TERMINO: Contacto -> Directorio | Registro de una persona u organización (propietario, inquilino u otro) con sus datos de identificación y contacto. Se consulta en Directorio.
 TERMINO: Administración -> Administración | Sección donde se configuran los elementos maestros de la cuenta: usuarios, datos fiscales, cuentas e impuestos.
 GCAT: Inmuebles y ocupación
-TERMINO: Inmueble o propiedad -> Inmuebles | Cada bien que administras: departamento, local, oficina, bodega y demás. Es la unidad base sobre la que se crean contratos y cobros.
+TERMINO: Inmueble o propiedad -> Inmuebles | Cada bien que administras: departamento, local, oficina, bodega y demás. Es la unidad base sobre la que se crean contratos y cargos.
 TERMINO: Localidad o unidad | Espacio rentable dentro de un inmueble. En los indicadores de ocupación se cuentan como el total de unidades disponibles.
 TERMINO: Ocupado -> Dashboard | Inmueble o unidad con al menos un contrato activo en el periodo consultado.
 TERMINO: Vacante -> Dashboard | Inmueble o unidad sin contrato activo, que podría ofrecerse en renta.
@@ -525,50 +564,53 @@ TERMINO: Ocupación | Proporción de unidades ocupadas frente al total del porta
 GCAT: Contratos
 TERMINO: Contrato -> Contratos | Acuerdo de arrendamiento entre un propietario y un inquilino sobre un inmueble, con su renta, vigencia y condiciones.
 TERMINO: Renta | Monto periódico que el inquilino paga por el inmueble según el contrato.
-TERMINO: Periodicidad | Cada cuánto se genera el cobro de la renta: mensual, bimestral, trimestral, cuatrimestral, semestral o anual.
+TERMINO: Periodicidad | Cada cuánto se genera el cargo de la renta: mensual, bimestral, trimestral, cuatrimestral, semestral o anual.
 TERMINO: Depósito en garantía | Cantidad que el inquilino entrega como garantía al inicio del contrato, por lo general reembolsable al término.
-TERMINO: Cuenta de depósito -> Cuentas | Cuenta bancaria asociada al contrato donde se reciben los pagos. Debe estar definida para poder generar cobros.
+TERMINO: Cuenta de depósito -> Cuentas | Cuenta bancaria asociada al contrato donde se reciben los pagos. Debe estar definida para poder generar cargos.
 TERMINO: Vigencia | Periodo durante el cual el contrato está activo, con su fecha de inicio y de término.
-TERMINO: Plazo | Determinado, con fecha de fin, o indefinido, sin ella. Los dos generan cobros con normalidad.
-TERMINO: Concepto personalizado -> Concepto de la factura | Modo del concepto de la renta en el que escribes el texto completo con variables, como [Periodo] o [Localidades], que Cileo llena con los datos del contrato en cada cobro. Viene marcado en los contratos nuevos.
-TERMINO: Sufijo del concepto -> Concepto de la factura | En el modo de concepto fijo, texto opcional que se agrega al final del concepto del cobro y de la factura; sirve, por ejemplo, para incluir la dirección del inmueble o las cuentas prediales.
+TERMINO: Plazo | Determinado, con fecha de fin, o indefinido, sin ella. Los dos generan cargos con normalidad.
+TERMINO: Concepto personalizado -> Concepto de la factura | Modo del concepto de la renta en el que escribes el texto completo con variables, como [Periodo] o [Localidades], que Cileo llena con los datos del contrato en cada cargo. Viene marcado en los contratos nuevos.
+TERMINO: Sufijo del concepto -> Concepto de la factura | En el modo de concepto fijo, texto opcional que se agrega al final del concepto del cargo y de la factura; sirve, por ejemplo, para incluir la dirección del inmueble o las cuentas prediales.
 TERMINO: Borrador de contrato -> Alta de contrato | Contrato guardado a medias, que se activa después con Confirmar contrato. Puede guardarse aunque el propietario aún no tenga datos fiscales.
 TERMINO: Contrato por vencer -> Dashboard | Contrato cuya fecha de término se aproxima, para dar seguimiento a su renovación.
 TERMINO: Renovación -> Vencimiento, renovación y cierre | Contrato nuevo que continúa a uno En negociación con Renovar contrato: conserva inmueble, localidades e inquilino y te deja ajustar las demás cláusulas.
 TERMINO: Extender contrato -> Contratos | Crear, desde un contrato Finalizado o En negociación, un contrato nuevo ligado que lo continúa, con nuevo plazo, fechas y, si cambia, renta. Empieza el día siguiente al término actual, aunque ya haya pasado.
-TERMINO: En negociación -> Vencimiento, renovación y cierre | Estado de un contrato que venció con Continuar cargo al vencimiento activado: sigue generando sus cobros mes a mes hasta que se renueva, se extiende o se finaliza. Aparece en la pestaña Tiempo indefinido.
+TERMINO: En negociación -> Vencimiento, renovación y cierre | Estado de un contrato que venció con Continuar cargo al vencimiento activado: sigue generando sus cargos mes a mes hasta que se renueva, se extiende o se finaliza. Aparece en la pestaña Tiempo indefinido.
 TERMINO: Continuar cargo al vencimiento -> Vencimiento, renovación y cierre | Opción del contrato (Con renovación o Sin renovación) que decide si, al vencer, pasa a En negociación y sigue cobrando, o queda Finalizado.
+TERMINO: Generar cargos automáticamente -> Alta de contrato | Opción del contrato que decide si Cileo crea sus cargos solo (Sí, generar), si los crea y espera tu aprobación (Con confirmación) o si los capturas tú (No generar).
 TERMINO: Finalizar contrato -> Vencimiento, renovación y cierre | Cerrar un contrato En negociación en una Fecha de cierre que no puede ser anterior a su fecha de terminación ni posterior a hoy.
-TERMINO: Ajustes pendientes -> Vencimiento, renovación y cierre | Cobros ya emitidos cuyo monto no coincide con la renta vigente tras una extensión, una renovación o un cierre. Se resuelven con un cobro de ajuste, una nota de crédito, editando el cobro o con No ajustar.
-TERMINO: Nombre comercial (contrato) -> Contratos | Nombre opcional del contrato, por ejemplo el del negocio del inquilino en esa localidad. Aparece en el detalle del contrato y del cobro y en las tablas de Contratos y Cobranza.
+TERMINO: Ajustes pendientes -> Vencimiento, renovación y cierre | Cargos ya emitidos cuyo monto no coincide con la renta vigente tras una extensión, una renovación o un cierre. Se resuelven con un cargo de ajuste, una nota de crédito, editando el cargo o con No ajustar.
+TERMINO: Nombre comercial (contrato) -> Contratos | Nombre opcional del contrato, por ejemplo el del negocio del inquilino en esa localidad. Aparece en el detalle del contrato y del cargo y en las tablas de Contratos y Facturación y cobranza.
 TERMINO: Mantenimiento | Concepto asociado al contrato para cubrir gastos de conservación del inmueble, que puede cobrarse junto con la renta.
-TERMINO: Vista (de tabla) -> Tabla y vistas | Combinación guardada de columnas, orden y filas por página. Existe en las tablas de contratos, cobros, complementos, notas de crédito, inmuebles, contactos y las de Administración. Se administra desde el botón de preferencias de la tabla. Cada usuario tiene las suyas.
+TERMINO: Vista (de tabla) -> Tabla y vistas | Combinación guardada de columnas, orden y filas por página. Existe en las tablas de contratos, cargos, complementos, notas de crédito, inmuebles, contactos y las de Administración. Se administra desde el botón de preferencias de la tabla. Cada usuario tiene las suyas.
 GCAT: Cobranza
-TERMINO: Cobranza -> Cobranza | Sección donde se generan, controlan y dan seguimiento los cobros de renta y los conceptos asociados.
-TERMINO: Cobro | Cargo generado a un inquilino por un periodo o concepto (renta, mantenimiento y demás). Es la unidad de trabajo de la cobranza.
-TERMINO: Concepto | Cada línea que compone un cobro o una factura (renta, mantenimiento, depósito u otro), con su cantidad y precio.
-TERMINO: Estatus de cobro -> Cobranza | Situación de un cobro: Pendiente de envío, Pendiente de confirmación, Enviado, Parcialmente pagado, Pagado, Retroactivo, Cancelado, Cancelación pendiente o Cancelación no aprobada.
-TERMINO: Vencido -> Cobranza | Cobro cuya fecha de pago ya pasó y conserva saldo pendiente. No es una pestaña: se refleja en la cartera vencida y en la morosidad.
-TERMINO: Pendiente de confirmación -> Cobranza | Cobro que necesita que confirmes un dato antes de enviarse: tipo de cambio, cuenta de depósito, un incremento o un tipo de renta mixto. La columna Motivo de confirmación dice cuál. Antes se llamaba Bloqueado por confirmación.
-TERMINO: Pago parcial | Abono que cubre solo una parte del monto de un cobro; el resto queda como saldo pendiente.
-TERMINO: Saldo pendiente | Monto que aún falta por cobrar de uno o varios cobros.
-TERMINO: Cartera vencida o morosidad -> Dashboard | Suma de los cobros vencidos no pagados. Refleja el nivel de riesgo de la cartera.
-TERMINO: Saldo a favor | Cantidad a favor del inquilino, por ejemplo cuando una nota de crédito supera la deuda actual. Queda disponible para cobros futuros.
-TERMINO: Pago a varios cobros -> Pago a varios cobros | Un pago registrado una sola vez con Registrar pago y repartido entre varios cobros del mismo inquilino y la misma moneda.
-TERMINO: Conciliación | Proceso de confirmar que los pagos recibidos corresponden con los cobros registrados, actualizando su estatus.
-TERMINO: Recordatorio de pago -> Cobranza | Aviso que se envía al inquilino sobre un cobro próximo o vencido; según el caso incluye el borrador o la factura.
-TERMINO: Línea de tiempo | Historial cronológico de cobros, pagos y movimientos de un inquilino o contrato.
+TERMINO: Facturación y cobranza -> Facturación y cobranza | Sección donde se generan, controlan y dan seguimiento los cargos de renta y los conceptos asociados. Antes se llamaba Cobranza.
+TERMINO: Cargo (antes cobro) -> Facturación y cobranza | Lo que se le cobra a un inquilino por un periodo o concepto (renta, mantenimiento y demás). Es la unidad de trabajo de la cobranza. Hasta diciembre de 2026 se llamaba cobro.
+TERMINO: Concepto | Cada línea que compone un cargo o una factura (renta, mantenimiento, depósito u otro), con su cantidad y precio.
+TERMINO: Estatus de un cargo -> Facturación y cobranza | Situación de un cargo: Programado, Por confirmar, Por cobrar, Vencido, Pagado, Retroactivo o Cancelado (que puede estar en trámite o rechazada por el SAT).
+TERMINO: Programado -> Facturación y cobranza | Cargo generado que todavía no pasa a cobro. Antes se llamaba Pendiente de envío.
+TERMINO: Por cobrar -> Facturación y cobranza | Cargo en cobro, con saldo y sin vencer. Antes se llamaba Enviado.
+TERMINO: Vencido -> Facturación y cobranza | Cargo en cobro cuya fecha de vencimiento ya pasó y conserva saldo pendiente. Tiene su propia pestaña, Vencidos, y se refleja en la morosidad.
+TERMINO: Por confirmar -> Facturación y cobranza | Cargo que necesita que confirmes un dato antes de pasar a Por cobrar (tipo de cambio, cuenta de depósito, un incremento o un tipo de renta mixto) o que lo apruebes, si su contrato genera cargos Con confirmación. La columna Motivo dice qué dato falta. Antes se llamaba Pendiente de confirmación.
+TERMINO: Pago parcial | Abono que cubre solo una parte del monto de un cargo; el resto queda como saldo pendiente.
+TERMINO: Saldo pendiente | Monto que aún falta por cobrar de uno o varios cargos.
+TERMINO: Cartera vencida o morosidad -> Dashboard | Suma de los cargos vencidos no pagados. Refleja el nivel de riesgo de la cartera.
+TERMINO: Saldo a favor | Cantidad a favor del inquilino, por ejemplo cuando una nota de crédito supera la deuda actual. Queda disponible para cargos futuros.
+TERMINO: Pago a varios cargos -> Pago a varios cargos | Un pago registrado una sola vez con Registrar pago y repartido entre varios cargos del mismo inquilino y la misma moneda.
+TERMINO: Conciliación | Proceso de confirmar que los pagos recibidos corresponden con los cargos registrados, actualizando su estatus.
+TERMINO: Recordatorio de pago -> Facturación y cobranza | Aviso que se envía al inquilino sobre un cargo próximo o vencido; según el caso incluye el borrador o la factura.
+TERMINO: Línea de tiempo | Historial cronológico de cargos, pagos y movimientos de un inquilino o contrato.
 GCAT: Facturación (CFDI)
-TERMINO: Factura -> Facturación | Comprobante fiscal (CFDI) emitido por un cobro, ligado al contrato y al periodo correspondiente.
+TERMINO: Factura -> Facturación | Comprobante fiscal (CFDI) emitido por un cargo, ligado al contrato y al periodo correspondiente.
 TERMINO: CFDI | Comprobante Fiscal Digital por Internet: el formato oficial de factura electrónica en México, regulado por el SAT.
 TERMINO: Borrador de factura -> Facturación | Versión preliminar de una factura antes de su emisión. Permite revisarla antes de timbrar en definitiva.
 TERMINO: Timbrado | Proceso por el cual una factura obtiene validez fiscal oficial ante el SAT.
 TERMINO: PUE | Pago en una sola exhibición. La factura se liquida de una vez y no lleva complemento de pago.
 TERMINO: PPD | Pago en parcialidades o diferido. Cada pago recibido se ampara con un complemento de pago.
-TERMINO: Complemento de pago -> Complementos de pago | CFDI que ampara los pagos de una factura PPD.
+TERMINO: Complemento de pago (REP) -> Complementos de pago | CFDI que ampara los pagos de una factura PPD. También se le llama recibo electrónico de pago (REP).
 TERMINO: Pago sustituto -> Sustituir un pago | Pago cuyo complemento nuevo reemplaza a uno o varios complementos de pago ya timbrados (tipo de relación 04). Se aplica cuando el SAT acepta la cancelación de los originales.
-TERMINO: Operaciones (panel) -> Timbrar y enviar en bloque | Panel de la esquina inferior derecha donde se procesan, cobro por cobro, las acciones en bloque (timbrar, enviar, descargar) con su resultado.
-TERMINO: Complemento único -> Pago a varios cobros | Un solo complemento de pago que relaciona varios cobros PPD timbrados del mismo inquilino, pagados con un mismo depósito.
+TERMINO: Operaciones (panel) -> Timbrar y enviar en bloque | Panel de la esquina inferior derecha donde se procesan, cargo por cargo, las acciones en bloque (timbrar, enviar, descargar) con su resultado.
+TERMINO: Complemento único -> Pago a varios cargos | Un solo complemento de pago que relaciona varios cargos PPD timbrados del mismo inquilino, pagados con un mismo depósito.
 TERMINO: Nota de crédito | Comprobante que reduce o corrige el monto de una factura ya emitida. Si supera la deuda actual, el excedente se convierte en saldo a favor del inquilino.
 TERMINO: Sustitución de CFDI -> Sustituir una factura | Emitir una factura nueva que reemplaza a una anterior con errores, relacionándolas entre sí.
 TERMINO: Motivo de cancelación -> Cancelaciones | Razón que el SAT exige al cancelar: 01 con errores con relación, 02 con errores sin relación, o 03 no se llevó a cabo la operación.
@@ -587,20 +629,22 @@ TERMINO: LFPIORPI | Ley Federal para la Prevención e Identificación de Operaci
 TERMINO: Actividad vulnerable | Operación que la Ley Antilavado sujeta a obligaciones de PLD/FT. El arrendamiento es una de ellas.
 TERMINO: UIF | Unidad de Inteligencia Financiera. Autoridad que, junto con el SAT, recibe y analiza los avisos derivados de actividades vulnerables.
 TERMINO: Aviso (PLD) | Reporte que debe generarse y presentarse ante la autoridad como parte del cumplimiento de una operación.
-TERMINO: Trazabilidad | Capacidad de reconstruir el historial completo de una operación (contrato, cobro, aviso), lista para auditoría o supervisión.
+TERMINO: Trazabilidad | Capacidad de reconstruir el historial completo de una operación (contrato, cargo, aviso), lista para auditoría o supervisión.
 TERMINO: Documentos faltantes -> Dashboard | Documentación de identificación o cumplimiento que aún no se ha cargado para un inquilino.
 TERMINO: Tasa de cumplimiento PLD -> Dashboard | Indicador que mide qué proporción de tus contratos está al día en sus obligaciones PLD.
 TERMINO: Expediente | Conjunto de documentos e información de identificación que respalda el cumplimiento.
 GCAT: Reportes e indicadores
 TERMINO: Reportes -> Reportes | Sección con reportes de la operación para análisis, revisión contable y toma de decisiones.
-TERMINO: Estado de cuenta -> Reportes | Reporte que resume los cobros, pagos y saldos de un inquilino, contrato o propietario en un periodo.
+TERMINO: Estado de cuenta -> Reportes | Reporte que resume los cargos, pagos y saldos de un inquilino, contrato o propietario en un periodo.
+TERMINO: Cargos del periodo -> Reportes | Reporte de lo emitido en un mes, con lo cobrado a la fecha, el saldo y los contratos vigentes que no tienen cargo.
+TERMINO: Cobranza efectuada -> Reportes | Reporte de los pagos que entraron en un mes, aunque liquiden cargos de meses anteriores.
 TERMINO: KPI o indicador clave | Métrica resumen del Dashboard: ingresos del periodo, cobranza contra esperado, morosidad, días de atraso, ocupados y vacantes, contratos por vencer y tasa de cumplimiento PLD.
 TERMINO: Periodo | Rango de fechas sobre el que se calculan los indicadores y los reportes.
 GCAT: Referencia fiscal (México)
 TERMINO: SAT | Servicio de Administración Tributaria, la autoridad fiscal en México.
 TERMINO: UMA | Unidad de Medida y Actualización. Referencia económica que se usa para determinar umbrales en obligaciones como las de PLD.
 TERMINO: INPC | Índice Nacional de Precios al Consumidor. Indicador de inflación que puede usarse para actualizar montos, como los incrementos de renta.
-TERMINO: Tipo de cambio | Valor de conversión entre monedas, aplicado cuando un contrato, un cobro o un pago se maneja en una moneda distinta al peso.
+TERMINO: Tipo de cambio | Valor de conversión entre monedas, aplicado cuando un contrato, un cargo o un pago se maneja en una moneda distinta al peso.
 TERMINO: Carga masiva -> Migración y carga masiva | Alta de información en bloque desde una plantilla de Excel, en lugar de capturarla registro por registro.
 
 DIVISOR: Ayuda
@@ -610,10 +654,13 @@ KICKER: Ayuda
 H2: Preguntas frecuentes
 INTRO: Respuestas breves a las dudas más comunes. El vocabulario se explica en el [Glosario](#glosario).
 FCAT: Generales y primeros pasos
-PREGUNTA: ¿Qué es Cileo y qué puedo hacer? | Es una plataforma para administrar arrendamiento inmobiliario: registrar inmuebles, crear contratos, generar y dar seguimiento a cobros, emitir facturas (CFDI), gestionar las tareas de PLD y monitorear todo desde un Dashboard.
+PREGUNTA: ¿Qué es Cileo y qué puedo hacer? | Es una plataforma para administrar arrendamiento inmobiliario: registrar inmuebles, crear contratos, generar y dar seguimiento a cargos, emitir facturas (CFDI), gestionar las tareas de PLD y monitorear todo desde un Dashboard.
 PREGUNTA: ¿Necesito instalar algo? | No. Funciona desde el navegador en app.cileo.io; solo inicias sesión con tu cuenta.
-PREGUNTA: ¿Por dónde empiezo? | En este orden: 1) datos fiscales, 2) inmuebles, 3) contactos (propietarios e inquilinos), 4) contratos y 5) cobros.
-PREGUNTA: ¿Cómo está organizada la plataforma? | El menú principal se compone de Dashboard, Inmuebles, Contratos, Cobranza, PLD, Contactos y Administración (Usuarios, Datos Fiscales, Cuentas e Impuestos). Según tu cuenta también aparecen Reportes y Suscripción.
+PREGUNTA: ¿Por dónde empiezo? | En este orden: 1) datos fiscales, 2) inmuebles, 3) directorio (propietarios e inquilinos), 4) contratos y 5) cargos.
+PREGUNTA: ¿Cómo está organizada la plataforma? | El menú principal se compone de Inmuebles, Contratos, Directorio, Facturación y cobranza, PLD, Métricas (Reportes y Dashboard) y Administración (Usuarios, Datos Fiscales, Cuentas, Impuestos y Suscripciones). Lo que ves depende de tu plan, de tu rol y de lo habilitado en tu cuenta.
+PREGUNTA: ¿Dónde quedó Cobranza? ¿Por qué ahora dice cargos? | Cobranza ahora se llama Facturación y cobranza, y a los cobros se les llama cargos. También cambiaron los nombres de las pestañas: por ejemplo, Pendiente de envío es Programados y Enviado es Por cobrar. Tus datos son los mismos. Ver [Qué cambió de nombre](#cobranza-nombres).
+PREGUNTA: ¿Dónde están el Dashboard y los Reportes? | En el menú Métricas. Si tu cuenta solo tiene uno de los dos, aparece directo en el menú con su nombre.
+PREGUNTA: ¿Dónde están mis contactos? | En Directorio, que es el nuevo nombre de Contactos en el menú. Ahí siguen tus inquilinos y propietarios.
 PREGUNTA: ¿Puedo migrar mi información desde otro sistema? | Sí. Solicita a soporte la carga masiva: revisan el alcance y la habilitan en tu cuenta. Después descargas la plantilla, la llenas y subes el Excel. Ver [Migración y carga masiva](#carga-masiva).
 FCAT: Inmuebles y contratos
 PREGUNTA: ¿Cómo registro un inmueble? | Entra a Inmuebles y usa Nuevo inmueble. Una vez registrado podrás asociarlo a contratos.
@@ -622,67 +669,74 @@ PREGUNTA: ¿Cómo creo un contrato? | Contratos y luego Nuevo contrato. Es un as
 PREGUNTA: ¿Puedo guardar un contrato a medio capturar? | Sí, con Guardar como borrador, en cualquier paso del asistente. Se puede guardar aunque el propietario todavía no tenga datos fiscales. Para activarlo, en su detalle usa Opciones y Confirmar contrato: se confirma con lo que tiene guardado, sin recorrer el asistente, y si falta algo Cileo te dice qué.
 PREGUNTA: ¿Puedo cobrar la renta cada dos, tres o seis meses? | Sí. Al crear el contrato eliges la periodicidad: mensual, bimestral, trimestral, cuatrimestral, semestral o anual.
 PREGUNTA: ¿Puedo adjuntar el contrato firmado? | Sí. Al crear o editar el contrato usa Adjuntar documentos: PDF, JPG, PNG, DOC o DOCX de hasta 20 MB cada uno. Luego los consultas con Ver documentos.
-PREGUNTA: ¿Cómo edito o cancelo un contrato? | En el detalle del contrato abre Opciones y usa Editar contrato o Cancelar contrato; para cancelar se te pide confirmar. Si el contrato tiene un borrador de extensión o renovación, elimina primero ese borrador.
+PREGUNTA: ¿Cómo edito o cancelo un contrato? | En el detalle del contrato abre Opciones y usa Editar contrato o Cancelar contrato; para cancelar se te pide confirmar. Si el contrato tiene un borrador de extensión o renovación, elimina primero ese borrador. Si tiene cargos con saldo, cancela primero esos cargos.
 PREGUNTA: ¿Puedo agregar notas o comentarios a un contrato? | Sí. Cada contrato tiene un espacio de comentarios para dejar registro de acuerdos o seguimientos.
 PREGUNTA: ¿Cómo sé cuáles inmuebles están ocupados o vacantes? | En el Dashboard, con los indicadores de ocupados (con contrato activo) y vacantes (sin contrato activo), según el periodo y los filtros que elijas.
 PREGUNTA: ¿Puedo elegir qué columnas ver en la tabla de contratos? | Sí. El botón de preferencias (ícono de ajustes, Preferencias: vistas y columnas) abre las pestañas Columnas y Vistas: eliges y reordenas columnas, y guardas la combinación como una Vista propia. Ver [Tabla y vistas](#contratos-tabla).
 PREGUNTA: ¿Dónde quedaron los botones Columnas y Vista? | Ahora están juntos en el botón de preferencias (ícono de ajustes) de la tabla, en las pestañas Vistas y Columnas. Tus vistas guardadas siguen ahí.
-PREGUNTA: ¿Cómo registro un incremento por INPC? | Desde el menú del contrato, Histórico de incrementos, o al confirmar un cobro pendiente por incremento. Eliges el INPC inicial y el INPC final por mes y Cileo calcula la variación. Ver [Incrementos e INPC](#incrementos).
-PREGUNTA: ¿Puedo guardar vistas en las tablas de inmuebles o de contactos? | Sí. Inmuebles, Contactos y las tablas de Administración tienen el botón de preferencias para elegir columnas, incluidas las de localidades o personas de contacto, y guardarlas como una vista.
+PREGUNTA: ¿Cómo registro un incremento por INPC? | Desde el menú del contrato, Histórico de incrementos, o al confirmar un cargo pendiente por incremento. Eliges el INPC inicial y el INPC final por mes y Cileo calcula la variación. Ver [Incrementos e INPC](#incrementos).
+PREGUNTA: ¿Por qué no se calcula el incremento por INPC? | Porque el INPC del mes final todavía no se publica. Cileo te lo avisa y deja ese mes sin elegir; cuando se publique, podrás calcular la variación. Ver [Incrementos e INPC](#incrementos).
+PREGUNTA: ¿Puedo guardar vistas en las tablas de inmuebles o de contactos? | Sí. Inmuebles, Directorio y las tablas de Administración tienen el botón de preferencias para elegir columnas, incluidas las de localidades o personas de contacto, y guardarlas como una vista.
 PREGUNTA: ¿Puedo agregar una foto a un inmueble? | Sí. En el menú del inmueble usa Subir imagen de la propiedad (JPG o PNG de hasta 5 MB). La ves con Ver imagen en la columna Imagen y desde ahí puedes eliminarla.
-PREGUNTA: ¿Dónde capturo el nombre comercial de un contrato? | En el paso Renta del asistente de contrato, o al editarlo, en Nombre comercial (opcional). Después aparece en el detalle del contrato y del cobro y como columna en las tablas de Contratos y Cobranza.
+PREGUNTA: ¿Dónde capturo el nombre comercial de un contrato? | En el paso Renta del asistente de contrato, o al editarlo, en Nombre comercial (opcional). Después aparece en el detalle del contrato y del cargo y como columna en las tablas de Contratos y Facturación y cobranza.
 PREGUNTA: ¿Cómo sé qué contratos están por vencer? | El Dashboard muestra los contratos por vencer. En Contratos, la pestaña Por vencer cuenta los que terminan en los próximos 180 días y ahí filtras por 180, 120, 60, 30 o 15 días, para dar seguimiento a su renovación.
-PREGUNTA: ¿Puedo escribir el concepto de la factura a mi manera? | Sí. En el paso Monto e impuestos del contrato elige Concepto personalizado y escribe el texto con las variables disponibles ([Periodo], [Inmueble], [Localidades], [Accesorios], [Dirección], [Prediales], [Contrato] y [Tipo_de_cambio]); Cileo las llena en cada cobro y te muestra la vista previa. Las mayúsculas de la variable definen el formato. Es el modo que viene marcado en contratos nuevos.
+PREGUNTA: ¿Puedo escribir el concepto de la factura a mi manera? | Sí. En el paso Monto e impuestos del contrato elige Concepto personalizado y escribe el texto con las variables disponibles ([Periodo], [Inmueble], [Localidades], [Accesorios], [Dirección], [Prediales], [Contrato], [Tipo_de_cambio], [Tipo_de_cambio_simplificado], [Prorrateo], [Mes] y [Año]); Cileo las llena en cada cargo y te muestra la vista previa. Las mayúsculas de la variable definen el formato. Es el modo que viene marcado en contratos nuevos.
+PREGUNTA: ¿Cómo hago que el concepto diga los días cobrados en un periodo parcial? | Agrega la variable [Prorrateo] al concepto personalizado: escribe, por ejemplo, "(12 de 30 días)" solo cuando el cargo cubre una parte del periodo. En un mes completo no escribe nada.
 PREGUNTA: ¿Puedo ver los documentos de un contrato sin abrirlo? | Sí. En la tabla de contratos, la columna Documentos tiene el botón Ver documentos.
 PREGUNTA: ¿Puedo extender un contrato que ya venció? | Sí. Extender contrato aparece en Opciones cuando el contrato está Finalizado o En negociación. Crea un contrato nuevo ligado al anterior que empieza el día siguiente a la fecha de terminación actual, aunque esa fecha ya haya pasado, así no queda un hueco. Eliges el nuevo plazo, la fecha de terminación y, si cambia, la renta. Un contrato se extiende o se renueva una sola vez.
-PREGUNTA: ¿Qué pasa cuando un contrato llega a su fecha de terminación? | Depende de la opción Continuar cargo al vencimiento. Sin renovación, el contrato queda Finalizado. Con renovación, queda En negociación (pestaña Tiempo indefinido) y sigue generando sus cobros mes a mes, con sus incrementos, hasta que lo renueves, lo extiendas o lo finalices. Ver [Vencimiento, renovación y cierre](#ciclo-contrato).
+PREGUNTA: ¿Qué pasa cuando un contrato llega a su fecha de terminación? | Depende de la opción Continuar cargo al vencimiento. Sin renovación, el contrato queda Finalizado. Con renovación, queda En negociación (pestaña Tiempo indefinido) y sigue generando sus cargos mes a mes, con sus incrementos, hasta que lo renueves, lo extiendas o lo finalices. Ver [Vencimiento, renovación y cierre](#ciclo-contrato).
 PREGUNTA: ¿Cómo renuevo un contrato? | Si está En negociación, en su detalle usa Opciones y Renovar contrato. Se abre el asistente con las cláusulas del contrato anterior para que ajustes la renta, el plazo y lo demás; el inmueble, las localidades y el inquilino no cambian. El contrato nuevo queda ligado al anterior.
-PREGUNTA: ¿Cómo doy por terminado un contrato que sigue En negociación? | En su detalle usa Opciones y Finalizar contrato, y elige la Fecha de cierre: no puede ser anterior a la fecha de terminación del contrato ni posterior a hoy. Si ya hay cobros emitidos después de esa fecha, Cileo te los muestra y los deja en Ajustes pendientes.
-PREGUNTA: ¿Qué son los Ajustes pendientes de un contrato? | Cobros ya emitidos cuyo monto no coincide con la renta vigente después de una extensión, una renovación o un cierre. Están en Opciones y Ajustes pendientes, con un punto rojo mientras haya alguno. Para cada uno eliges Crear cobro de ajuste, Crear nota de crédito, Editar cobro o No ajustar; nada se emite solo.
-PREGUNTA: ¿Cómo encuentro los contratos que no generan cobros automáticos? | En la tabla de contratos, la columna Cobros automáticos dice Activado o Desactivado; filtra desde su encabezado por Desactivado.
-FCAT: Cobranza y pagos
-PREGUNTA: ¿Cómo genero un cobro? | Cobranza y luego Nuevo cobro, o desde el contrato. Eliges el contrato, agregas los conceptos con sus impuestos y lo generas. El contrato debe tener definida una cuenta de depósito.
-PREGUNTA: Antes de crear cobros me pide una cuenta de depósito, ¿por qué? | Porque cada contrato necesita la cuenta donde se reciben los pagos. Se configura en Administración y luego Cuentas, y se elige en el contrato.
-PREGUNTA: Al aplicar un pago, ¿qué campos son obligatorios? | Siempre Cobro, Fecha, Hora, Importe, Método de pago y Cuenta de depósito. Según el método se piden además Cuenta de origen, Número de rastreo o Comprobante. Con Efectivo (01) o Por definir (99) no se piden esos tres; con Dinero electrónico (06) el rastreo y el comprobante son obligatorios.
-PREGUNTA: ¿Puedo registrar un pago parcial? | Sí, salvo que el cobro ya tenga una factura timbrada como PUE: en ese caso el saldo restante se liquida en un solo pago. Si la factura sigue en borrador, sí se permiten abonos. Si no es tu caso y aun así no te deja, escribe a soporte.
-PREGUNTA: ¿Por qué un cobro aparece Pendiente de confirmación? | Porque necesita que confirmes algo antes de enviarlo: el tipo de cambio en cobros en dólares, la cuenta de depósito, un incremento por INPC o por variación, o un tipo de renta mixto. La columna Motivo de confirmación de la tabla te dice cuál. Su acción es Confirmar y enviar. Antes se llamaba Bloqueado por confirmación.
-PREGUNTA: ¿Puedo elegir de qué fecha es el tipo de cambio al confirmar un cobro en dólares? | Sí. Al confirmar eliges la Fecha del tipo de cambio y ves los tipos de cambio cercanos; el concepto se actualiza con el que elijas.
-PREGUNTA: ¿Qué significa que un cobro esté vencido? | Que pasó su fecha de pago y conserva saldo pendiente. No es una pestaña: se refleja en la cartera vencida y en la morosidad.
-PREGUNTA: ¿Cómo envío un recordatorio de pago? | Usa Enviar recordatorio desde el cobro. Según el caso, incluye el envío del borrador o de la factura.
-PREGUNTA: ¿Puedo enviar un cobro sin esperar al envío automático? | Sí, con la acción Enviar cobro, que se habilita a partir de su fecha de envío y sigue disponible después.
-PREGUNTA: ¿Puedo volver a enviar un cobro vencido? | Sí. Enviar cobro sigue disponible después de la fecha de envío, así que puedes mandar un cobro que ya venció o que no se envió en su día. Si no se puede enviar, revisa su estado y su fecha de envío.
+PREGUNTA: ¿Cómo doy por terminado un contrato que sigue En negociación? | En su detalle usa Opciones y Finalizar contrato, y elige la Fecha de cierre: no puede ser anterior a la fecha de terminación del contrato ni posterior a hoy. Si ya hay cargos emitidos después de esa fecha, Cileo te los muestra y los deja en Ajustes pendientes.
+PREGUNTA: ¿Qué son los Ajustes pendientes de un contrato? | Cargos ya emitidos cuyo monto no coincide con la renta vigente después de una extensión, una renovación o un cierre. Están en Opciones y Ajustes pendientes, con un punto rojo mientras haya alguno. Para cada uno eliges Crear cargo de ajuste, Crear nota de crédito, Editar cargo o No ajustar; nada se emite solo.
+PREGUNTA: ¿Cómo encuentro los contratos que no generan cargos automáticos? | En la tabla de contratos, la columna Cargos automáticos dice Activado o Desactivado; filtra desde su encabezado por Desactivado.
+PREGUNTA: ¿Puedo revisar los cargos automáticos antes de que se cobren? | Sí. En el paso Renta del contrato, en Generar cargos automáticamente, elige Con confirmación: cada cargo se crea Por confirmar, y ahí revisas y editas sus conceptos antes de aprobarlo con Confirmar y pasar a Por cobrar.
+FCAT: Facturación y cobranza: cargos y pagos
+PREGUNTA: ¿Cómo genero un cargo (antes cobro)? | Facturación y cobranza y luego Nuevo cargo, o desde el contrato. Eliges el contrato, agregas los conceptos con sus impuestos y lo generas. El contrato debe tener definida una cuenta de depósito.
+PREGUNTA: Antes de crear cargos me pide una cuenta de depósito, ¿por qué? | Porque cada contrato necesita la cuenta donde se reciben los pagos. Se configura en Administración y luego Cuentas, y se elige en el contrato.
+PREGUNTA: Al aplicar un pago, ¿qué campos son obligatorios? | Siempre Cargo, Fecha, Hora, Importe, Forma de pago y Cuenta de depósito. Según la forma de pago se piden además Cuenta de origen, Número de rastreo o Comprobante. Con Efectivo (01) o Por definir (99) no se piden esos tres; con Dinero electrónico (06) el rastreo y el comprobante son obligatorios.
+PREGUNTA: ¿Puedo registrar un pago parcial? | Sí, salvo que el cargo ya tenga una factura timbrada como PUE: en ese caso el saldo restante se liquida en un solo pago. Si la factura sigue en borrador, sí se permiten abonos. Si no es tu caso y aun así no te deja, escribe a soporte.
+PREGUNTA: ¿Por qué un cargo aparece Por confirmar? | Porque necesita que confirmes algo antes de cobrarlo: el tipo de cambio en cargos en dólares, la cuenta de depósito, un incremento por INPC o por variación, o un tipo de renta mixto; la columna Motivo te dice cuál. También pasa si el contrato genera sus cargos Con confirmación, porque esperan tu aprobación. Su acción es Confirmar y pasar a Por cobrar. Antes se llamaba Pendiente de confirmación.
+PREGUNTA: ¿Puedo elegir de qué fecha es el tipo de cambio al confirmar un cargo en dólares? | Sí. Al confirmar eliges la Fecha del tipo de cambio y ves los tipos de cambio cercanos; el concepto se actualiza con el que elijas.
+PREGUNTA: ¿Puedo confirmar el tipo de cambio de varios cargos a la vez? | Sí. En la pestaña Por confirmar selecciona los cargos en dólares y usa Confirmar tipo de cambio: aplicas la tasa que trae cada cargo o una tasa nueva para todos, y antes de confirmar ves qué pasará con cada uno. Ver [Timbrar y enviar en bloque](#operaciones-masivas).
+PREGUNTA: ¿Qué significa que un cargo esté vencido? | Que está en cobro, pasó su fecha de vencimiento y conserva saldo pendiente. Los encuentras en la pestaña Vencidos, y la tarjeta Vencido suma su saldo.
+PREGUNTA: ¿Cómo envío un recordatorio de pago o la factura a mi inquilino? | En el menú del cargo usa Enviar al inquilino y elige el tipo: recordatorio de pago, envío del borrador o de la factura, o estado del cargo. Ves la previsualización antes de enviar.
+PREGUNTA: ¿Dónde quedó Enviar cobro? | Ahora se llama Pasar a Por cobrar y está en el menú de los cargos Programados. Se habilita a partir de la fecha de envío del cargo y sigue disponible después.
+PREGUNTA: ¿Puedo volver a enviar un cargo vencido? | Sí. En el menú del cargo usa Enviar al inquilino para mandarle de nuevo la factura o un recordatorio.
 PREGUNTA: ¿Qué pasa si facturo en dólares y me pagan en pesos? | Al registrar el pago capturas el tipo de cambio, que puedes editar, y el complemento de pago se emite con esa equivalencia.
-PREGUNTA: ¿Qué es un saldo a favor? | Una cantidad a favor del inquilino, por ejemplo cuando una nota de crédito supera la deuda actual. Queda disponible para cobros futuros.
-PREGUNTA: ¿Qué significan los estatus de un cobro? | Pendiente de envío, Pendiente de confirmación, Enviado, Parcialmente pagado, Pagado, Retroactivo, Cancelado, Cancelación pendiente y Cancelación no aprobada. Los tienes explicados en [Cobranza](#cobranza).
-PREGUNTA: ¿Puedo ver el historial de pagos de un inquilino? | Sí. Cada inquilino y cada contrato tienen una línea de tiempo con sus cobros, pagos y movimientos.
-PREGUNTA: ¿Puedo ordenar la tabla de cobros o ver la serie y el folio de la factura? | Sí. La tabla tiene la columna Serie · Folio de la factura principal, se ordena desde el encabezado (inquilino, inmueble, propietario, fechas o serie y folio) y puedes guardar tus columnas como una vista. Ver [Tabla de cobros y vistas](#cobranza-tabla).
-PREGUNTA: ¿Puedo buscar un cobro por el folio de su factura? | Sí. El buscador de Cobranza encuentra cobros por el folio de la factura.
-PREGUNTA: Un inquilino pagó varios cobros con un solo depósito, ¿cómo lo registro? | En Cobranza usa Registrar pago: capturas el pago una vez, agregas los cobros (mismo inquilino y misma moneda, hasta 50) y repartes el importe. Si son facturas PPD timbradas puedes generar un complemento único. Ver [Registrar un pago a varios cobros](#pago-varios-cobros).
-PREGUNTA: ¿Cómo descargo mis cobros o los CFDIs? | En Cobranza, con el menú Descargar: CSV con todas las columnas o CFDIs (XML y PDF en un .zip). En los CFDIs eliges cómo agrupar las carpetas: la carpeta principal por inquilino o por propietario, y dentro por contrato y periodo, solo por contrato, o todo junto. Solo se descargan las filas visibles, hasta 100 por página: si tienes más, descarga página por página o acota con filtros.
-PREGUNTA: ¿Puedo descargar los CFDIs agrupados por propietario? | Sí. En el menú Descargar, al elegir CFDIs, selecciona Propietario como carpeta principal y luego si quieres subcarpetas por contrato y periodo, solo por contrato o ninguna. Los cobros con varios propietarios quedan en la carpeta del representante común.
-PREGUNTA: ¿Por qué ya no aparece la opción Todos en filas por página? | Las tablas de Contratos y Cobranza muestran hasta 100 filas por página (10, 20, 50 o 100). Para ver o descargar más, cambia de página o acota la tabla con filtros.
-PREGUNTA: ¿Puedo timbrar o enviar varios cobros a la vez? | Sí. Selecciona los cobros con las casillas de la tabla y usa Timbrar borradores, Enviar (borradores o facturas) o Descargar. El avance y el resultado de cada cobro se ven en el panel Operaciones. Ver [Timbrar y enviar en bloque](#operaciones-masivas).
-PREGUNTA: Al enviar varios cobros, ¿se repite el recordatorio a quien ya lo recibió? | Tú decides. Al enviar en bloque eliges Enviar solo a los restantes, que no repite envíos, o Enviar a todos.
-PREGUNTA: ¿Por qué no se timbró un borrador en el timbrado en bloque? | El panel Operaciones dice el motivo. Lo más común: el cobro está cancelado o en cancelación, ya tiene factura timbrada, o el borrador es PUE y el cobro todavía no está pagado; en ese caso registra primero el pago.
-PREGUNTA: ¿Por qué Pendiente de envío solo muestra este mes y el siguiente? | Esa pestaña abre con los cobros cuya fecha de envío cae en el mes actual y el siguiente. Puedes cambiar las fechas en el panel de filtros; Restablecer filtros regresa a ese periodo.
+PREGUNTA: ¿Qué es un saldo a favor? | Una cantidad a favor del inquilino, por ejemplo cuando una nota de crédito supera la deuda actual. Queda disponible para cargos futuros.
+PREGUNTA: ¿Qué significan los estatus de un cargo? | Programado, Por confirmar, Por cobrar, Vencido, Pagado, Retroactivo y Cancelado (que puede estar en trámite o rechazada por el SAT). Los tienes explicados en [Facturación y cobranza](#cobranza).
+PREGUNTA: No encuentro un cargo en la tabla, ¿por qué? | Lo más común es el filtro de fechas: Programados y Todos abren con el mes actual y el siguiente, y Pagados y Cancelados con el mes actual. Abre el panel de filtros y cambia el Periodo o el Envío, o busca el cargo en la pestaña de su estatus.
+PREGUNTA: ¿Puedo ver el historial de pagos de un inquilino? | Sí. Cada inquilino y cada contrato tienen una línea de tiempo con sus cargos, pagos y movimientos.
+PREGUNTA: ¿Puedo ordenar la tabla de cargos o ver la serie y el folio de la factura? | Sí. Se ordena desde el encabezado (por ejemplo por inquilino, periodo, fechas, total o saldo). La columna Serie · Folio se activa desde preferencias, y puedes guardar tus columnas como una vista. Ver [Tabla de cargos y vistas](#cobranza-tabla).
+PREGUNTA: ¿Puedo ver el importe sin impuestos? | Sí. En la tabla de cargos, desde preferencias, activa las columnas Subtotal e Impuestos; la segunda muestra el desglose.
+PREGUNTA: ¿Puedo buscar un cargo por el folio de su factura? | Sí. El buscador de Facturación y cobranza encuentra cargos por el folio de la factura.
+PREGUNTA: Un inquilino pagó varios cargos con un solo depósito, ¿cómo lo registro? | En Facturación y cobranza usa Registrar pago: capturas el pago una vez, agregas los cargos (mismo inquilino y misma moneda, hasta 50) y repartes el importe. Si son facturas PPD timbradas puedes generar un complemento único. Ver [Registrar un pago a varios cargos](#pago-varios-cobros).
+PREGUNTA: ¿Cómo descargo mis cargos o los CFDIs? | En Facturación y cobranza, con el menú Descargar: CSV con todas las columnas o CFDIs (XML y PDF en un .zip). En los CFDIs eliges cómo agrupar las carpetas: la carpeta principal por inquilino o por propietario, y dentro por contrato y periodo, solo por contrato, o todo junto. Solo se descargan las filas visibles, hasta 300 por página: si tienes más, descarga página por página o acota con filtros.
+PREGUNTA: ¿Puedo descargar los CFDIs agrupados por propietario? | Sí. En el menú Descargar, al elegir CFDIs, selecciona Propietario como carpeta principal y luego si quieres subcarpetas por contrato y periodo, solo por contrato o ninguna. Los cargos con varios propietarios quedan en la carpeta del representante común.
+PREGUNTA: ¿Cuántas filas por página puedo ver? | Las tablas de Contratos y de Facturación y cobranza abren con 50 filas y muestran hasta 300 (10, 20, 50, 100 o 300). Para ver o descargar más, cambia de página o acota la tabla con filtros.
+PREGUNTA: ¿Puedo timbrar o enviar varios cargos a la vez? | Sí. Selecciona los cargos con las casillas de la tabla y usa Timbrar borradores, Enviar (borradores o facturas) o Descargar. El avance y el resultado de cada cargo se ven en el panel Operaciones. Ver [Timbrar y enviar en bloque](#operaciones-masivas).
+PREGUNTA: Al enviar varios cargos, ¿se repite el recordatorio a quien ya lo recibió? | Tú decides. Al enviar en bloque eliges Enviar solo a los restantes, que no repite envíos, o Enviar a todos.
+PREGUNTA: ¿Por qué no se timbró un borrador en el timbrado en bloque? | El panel Operaciones dice el motivo. Lo más común: el cargo está cancelado o en cancelación, ya tiene factura timbrada, o el borrador es PUE y el cargo todavía no está pagado; en ese caso registra primero el pago.
+PREGUNTA: ¿Por qué Programados solo muestra este mes y el siguiente? | Esa pestaña abre con los cargos cuya fecha de envío cae en el mes actual y el siguiente. Puedes cambiar el Envío en el panel de filtros; Restablecer filtros regresa a esas fechas.
 FCAT: Facturación, cancelaciones y notas de crédito
 PREGUNTA: ¿Qué necesito para facturar? | Tener capturados tus datos fiscales (RFC, régimen y certificados) en Administración y luego Datos Fiscales. Sin certificados no se pueden timbrar facturas.
 PREGUNTA: ¿Puedo guardar mis datos fiscales sin los certificados (CSD)? | Sí, y completarlos después. Para timbrar facturas sí se necesitan.
 PREGUNTA: ¿Qué es un borrador de factura? | Una versión preliminar que te permite revisar la factura antes de emitirla en definitiva, es decir antes de timbrarla.
-PREGUNTA: ¿Cileo puede crear los borradores de factura solo? | Sí. En el contrato, en el paso Monto e impuestos, pon Generar borradores en Automático: se crea un borrador cada vez que se emite un cobro de ese contrato. Los borradores no se timbran solos; tú los revisas y los timbras.
+PREGUNTA: ¿Cileo puede crear los borradores de factura solo? | Sí. En el contrato, en el paso Monto e impuestos, pon Generar borradores en Automático: se crea un borrador cuando cada cargo de ese contrato pasa a Por cobrar. Los borradores no se timbran solos; tú los revisas y los timbras.
 PREGUNTA: ¿Puedo descargar el XML de mis facturas? | Sí. Las facturas emitidas pueden descargarse en XML y PDF para tu resguardo y contabilidad.
-PREGUNTA: ¿Cómo se emiten las facturas en Cileo? | Se generan ligadas a los cobros y a su periodo, de modo que lo facturado corresponde con lo cobrado según el contrato.
+PREGUNTA: ¿Cómo se emiten las facturas en Cileo? | Se generan ligadas a los cargos y a su periodo, de modo que lo facturado corresponde con lo cobrado según el contrato.
 PREGUNTA: ¿Puedo enviar copia de las facturas por correo? | Sí. En Datos Fiscales existe la opción Enviar copia de facturas por correo, con correos adicionales.
 PREGUNTA: ¿Qué es un complemento de pago? | El CFDI que ampara cada pago de una factura emitida como PPD. Las facturas PUE no llevan complemento. Ver [Complementos de pago](#complementos).
+PREGUNTA: ¿Cómo sé si el complemento de un pago ya se timbró? | En Facturación y cobranza, en el selector Pagos, la columna REP dice Timbrado, Pendiente o No aplica. Está en las pestañas Por cobrar, Pagados, Cancelados y Todos.
 PREGUNTA: ¿Qué es una nota de crédito? | Un comprobante que reduce o corrige una factura ya emitida. Si el monto supera la deuda actual, el excedente se vuelve saldo a favor del inquilino.
-PREGUNTA: ¿Cómo cancelo un pago que registré por error? | Desde el menú del pago, Cancelar pago. Solo se puede cancelar el más reciente. Si tiene complemento timbrado, la cancelación se solicita al SAT, que puede aceptarla o rechazarla. Si la factura es PUE y el pago no tiene complemento, lo que procede es cancelar la factura: escribe a soporte. No aplica a cobros retroactivos. Ver [Cancelaciones](#cancelaciones).
-PREGUNTA: No me deja cancelar un cobro, ¿por qué? | Si tiene complementos de pago activos, cancélalos uno por uno primero. Si tiene una nota de crédito activa, cancela primero la nota. Tampoco se puede si sustituyó a un cobro ya cancelado. Si el cobro está sustituido, solo se cancela con el motivo 01.
-PREGUNTA: ¿Cómo cancelo una nota de crédito? | Desde su menú o desde el visor del cobro, con Cancelar nota de crédito y su motivo. Se solicita al SAT: mientras responde usa Comprobar cancelación, y si la rechaza, Reintentar cancelación. Si la nota se aplicó como pago, cancela primero ese pago. Ver [Notas de crédito](#notas-credito).
+PREGUNTA: ¿Cómo cancelo un pago que registré por error? | Desde el menú del pago, Cancelar pago. Solo se puede cancelar el más reciente. Si tiene complemento timbrado, la cancelación se solicita al SAT, que puede aceptarla o rechazarla. Si la factura es PUE y el pago no tiene complemento, lo que procede es cancelar la factura: escribe a soporte. No aplica a cargos retroactivos. Ver [Cancelaciones](#cancelaciones).
+PREGUNTA: No me deja cancelar un cargo, ¿por qué? | Si tiene complementos de pago activos, cancélalos uno por uno primero. Si tiene una nota de crédito activa, cancela primero la nota. Tampoco se puede si sustituyó a un cargo ya cancelado. Si el cargo está sustituido, solo se cancela con el motivo 01.
+PREGUNTA: ¿Cómo cancelo una nota de crédito? | Desde su menú o desde el visor del cargo, con Cancelar nota de crédito y su motivo. Se solicita al SAT: mientras responde usa Comprobar cancelación, y si la rechaza, Reintentar cancelación. Si la nota se aplicó como pago, cancela primero ese pago. Ver [Notas de crédito](#notas-credito).
 PREGUNTA: ¿Puedo sustituir una nota de crédito con errores? | Sí. Al generar la nueva activa Sustitución de las notas de crédito previas y elige la anterior; la sustituida se cancela sola ante el SAT con el motivo 01. Valida el caso con tu contador.
-PREGUNTA: ¿Cómo sustituyo una factura con errores? | Genera la factura del cobro nuevo con la opción Sustitución de los CFDI previos activada y elige las facturas a sustituir; después cancela la anterior con el motivo 01. Ver [Sustituir una factura](#sustitucion). Valida el caso con tu contador.
-PREGUNTA: Registré mal un pago y su complemento ya está timbrado, ¿cómo lo corrijo? | Usa Sustituir pago en el menú del pago y captura el pago correcto: se emite un complemento nuevo y se solicita al SAT la cancelación del anterior. Si no es el último pago del cobro, solo puedes corregir el método de pago, las cuentas y la referencia. Ver [Sustituir un pago](#sustitucion-pago). Valida el caso con tu contador.
+PREGUNTA: ¿Cómo sustituyo una factura con errores? | Genera la factura del cargo nuevo con la opción Sustitución de los CFDI previos activada y elige las facturas a sustituir; después cancela la anterior con el motivo 01. Ver [Sustituir una factura](#sustitucion). Valida el caso con tu contador.
+PREGUNTA: Registré mal un pago y su complemento ya está timbrado, ¿cómo lo corrijo? | Usa Sustituir pago en el menú del pago y captura el pago correcto: se emite un complemento nuevo y se solicita al SAT la cancelación del anterior. Si no es el último pago del cargo, solo puedes corregir la forma de pago, las cuentas y la referencia. Ver [Sustituir un pago](#sustitucion-pago). Valida el caso con tu contador.
 PREGUNTA: ¿Puedo sustituir varios complementos de pago con uno solo? | Sí. Al agregar el pago activa Sustitución de pagos previos y elige los complementos, desde el más reciente. Después cancela cada original con Cancelar pago, uno a la vez; el pago sustituto se aplica cuando el SAT acepta todas las cancelaciones.
-PREGUNTA: El SAT rechazó una cancelación, ¿qué hago? | En el menú del pago, o del cobro cuando queda en Cancelación no aprobada, tienes Reintentar cancelación, que la vuelve a solicitar, y la acción para dejarlo activo: Marcar como vigente en el pago, o Revertir cancelación en el cobro. Si no ves la opción, escribe a soporte.
+PREGUNTA: El SAT rechazó una cancelación, ¿qué hago? | En el menú del pago, o del cargo cuando queda como Cancelado · rechazada por el SAT, tienes Reintentar cancelación, que la vuelve a solicitar, y la acción para dejarlo activo: Marcar como vigente en el pago, o Revertir cancelación en el cargo. Si no ves la opción, escribe a soporte.
 PREGUNTA: ¿Puedo hacer que los folios queden en el orden en que timbro? | Sí. En Datos Fiscales, en el bloque de facturación, activa Asignar folio al timbrar: los borradores usan una numeración provisional (serie FB) y el folio definitivo se asigna al timbrar.
 PREGUNTA: ¿Qué pasa si el complemento de un pago no se timbra? | El pago queda registrado y Cileo vuelve a intentar el timbrado del complemento por su cuenta; mientras siga pendiente, ese pago no se puede cancelar. Si no aparece después de un rato, escribe a soporte.
 FCAT: PLD y cumplimiento
@@ -698,14 +752,16 @@ PREGUNTA: ¿Qué pasa si cancelo un reporte de PLD? | Cileo te muestra antes qu�
 FCAT: Reportes y Dashboard
 PREGUNTA: ¿Qué muestra el Dashboard? | Los indicadores clave de tu operación: ingresos del periodo, cobranza contra esperado, morosidad, días de atraso, ocupación, contratos por vencer y cumplimiento PLD, entre otros.
 PREGUNTA: ¿Qué es la morosidad? | La proporción del saldo pendiente frente a lo facturado; refleja el nivel de cartera vencida de tu operación.
-PREGUNTA: ¿Qué reportes puedo obtener? | Estado de cuenta, Cobranza y morosidad, Estatus de contratos, Fiscales de propietario y Stacking plan y rent roll. El de Cobranza y morosidad incluye los Movimientos del período: cada cobro emitido y cada pago recibido.
+PREGUNTA: ¿Qué reportes puedo obtener? | Estado de cuenta, Cobranza y morosidad, Estatus de contratos, Fiscales de propietario, Stacking plan y rent roll, Cargos del periodo y Cobranza efectuada. El de Cobranza y morosidad incluye los Movimientos del período: cada cargo emitido y cada pago recibido.
+PREGUNTA: ¿Cómo veo todo lo que cargué en un mes y qué contratos se quedaron sin cargo? | Con el reporte Cargos del periodo, en Métricas y luego Reportes. Trae los cargos emitidos en el mes, lo cobrado a la fecha y el saldo, y al final los contratos vigentes sin cargo con su razón.
+PREGUNTA: ¿Cómo veo todo lo que me pagaron en un mes? | Con el reporte Cobranza efectuada, en Métricas y luego Reportes. Toma el mes en que entraron los pagos, aunque correspondan a cargos de meses anteriores, y los agrupa por propietario e inmueble.
 PREGUNTA: ¿Puedo sacar el estado de cuenta de un solo mes o de un año? | Sí. Al generarlo usa Período de inicio y Período final (opcionales) por año y mes. Sin período sale todo el historial; con solo el año, el año completo; con año y mes, ese mes. No puede terminar después del mes en curso.
 PREGUNTA: ¿Qué es el reporte Stacking plan y rent roll? | Un PDF por inmueble, a una fecha de corte, con el plano de ocupación por nivel y la relación de rentas por contrato: localidades, ocupación, superficie y renta mensual en MXN. Se genera en Reportes, en su pestaña, con Generar reporte.
 PREGUNTA: ¿Puedo imprimir los reportes gastando menos tinta? | Sí. Al generar el reporte activa Ahorro de tinta: el PDF sale con menos color y sin fondos decorativos.
-PREGUNTA: ¿Puedo exportar la información de cobranza? | Sí. Desde Cobranza puedes Descargar CSV, que incluye los totales fiscales, y Descargar CFDIs.
-FCAT: Contactos, usuarios y cuenta
-PREGUNTA: ¿Cómo agrego un inquilino o un propietario? | Entra a Contactos y usa Nuevo inquilino o Nuevo propietario, según corresponda.
-PREGUNTA: ¿Cuál es la diferencia entre inquilino y propietario? | El propietario es el dueño del inmueble, a quien pertenece la renta y, cuando aplica, a cuyo nombre se factura. El inquilino es quien renta y recibe los cobros y las facturas.
+PREGUNTA: ¿Puedo exportar la información de cobranza? | Sí. Desde Facturación y cobranza puedes Descargar CSV, que incluye los totales fiscales, y Descargar CFDIs.
+FCAT: Directorio, usuarios y cuenta
+PREGUNTA: ¿Cómo agrego un inquilino o un propietario? | Entra a Directorio y usa Nuevo inquilino o Nuevo propietario, según corresponda.
+PREGUNTA: ¿Cuál es la diferencia entre inquilino y propietario? | El propietario es el dueño del inmueble, a quien pertenece la renta y, cuando aplica, a cuyo nombre se factura. El inquilino es quien renta y recibe los cargos y las facturas.
 PREGUNTA: ¿Cómo agrego usuarios de mi equipo? | En Administración y luego Usuarios, con Nuevo usuario. Cada uno tiene un rol que define sus permisos. Ver [Usuarios y permisos](#usuarios).
 PREGUNTA: ¿Por qué no me deja eliminar unos datos fiscales? | Porque están en uso por contratos activos. Mientras sigan asociados no pueden eliminarse.
 PREGUNTA: ¿Cómo configuro los impuestos? | En Administración y luego Impuestos defines las reglas de IVA y retenciones que se aplican a los conceptos facturables; cada regla se activa o desactiva. Las cuentas nuevas ya traen reglas por defecto.
@@ -717,9 +773,9 @@ PREGUNTA: ¿Hay prueba sin costo? | Sí, de 30 días, una sola vez por cuenta y 
 PREGUNTA: ¿El módulo PLD está en todos los planes? | No. Está incluido en En crecimiento, Profesional y Corporativa, pero no en Básico.
 PREGUNTA: ¿El timbrado de las facturas se cobra aparte? | No. Va incluido en el precio del plan y no se cobra por timbre. Lo que aplica es el límite de facturas por mes de tu plan: hasta 50 en Básico, 250 en En crecimiento y 500 en Profesional. Ese límite no se puede rebasar, así que si necesitas facturar más, hay que cambiar de plan. Ver [Planes y precios](#planes).
 PREGUNTA: ¿Por qué no me deja crear ni confirmar un contrato? | Si aparece Alcanzaste el límite de contratos de tu plan, tu cuenta ya tiene el máximo de contratos que permite tu plan. Para seguir, actualiza tu plan, o finaliza o cancela un contrato. Ver [Planes y precios](#planes).
-PREGUNTA: ¿Cómo cambio de plan o de método de pago? | Si en tu cuenta aparece Suscripción y dentro Administrar suscripción, desde ahí puedes cambiar de plan, cambiar el método de pago o cancelar. Si no aparece, pídeselo a tu administrador o escribe a soporte. Ver [Administrar suscripción](#suscripcion).
+PREGUNTA: ¿Cómo cambio de plan o de método de pago? | Si en el menú Administración aparece Suscripciones y dentro Administrar suscripción, desde ahí puedes cambiar de plan, cambiar el método de pago o cancelar. Si no aparece, pídeselo a tu administrador o escribe a soporte. Ver [Administrar suscripción](#suscripcion).
 PREGUNTA: ¿Cómo pago mi suscripción por transferencia? | Tu cuenta tiene una CLABE de pago fija. Cileo genera la orden de pago sola 5 días antes de que termine tu periodo y te muestra el monto y la CLABE para transferir (SPEI). La acreditación tarda unos minutos y la fecha real del pago queda registrada. Ver [Administrar suscripción](#suscripcion).
-PREGUNTA: ¿Dónde pongo los datos para facturar mi suscripción? | En Suscripción → Administrar suscripción → Completar información fiscal (o Editar información fiscal). Solo el administrador puede capturarla. Ver [Administrar suscripción](#suscripcion).
+PREGUNTA: ¿Dónde pongo los datos para facturar mi suscripción? | En Administración → Suscripciones → Administrar suscripción → Completar información fiscal (o Editar información fiscal). Solo el administrador puede capturarla. Ver [Administrar suscripción](#suscripcion).
 PREGUNTA: ¿Dónde veo las facturas de mi suscripción? | En la tabla de pagos de Suscripción, columna CFDIs, con Ver CFDI. Ahí está la factura de cada pago y, si aplica, su complemento de pago, con descarga del XML.
 PREGUNTA: ¿Por qué no puedo generar una nueva orden de pago? | Porque todavía tienes acceso vigente en tu periodo actual: la orden se genera sola 5 días antes del vencimiento. Si tu suscripción se cobra a una tarjeta, no hay orden por pagar. Si el aviso dice que no se pudo obtener tu CLABE de pago, inténtalo en unos minutos o escribe a soporte.
 PREGUNTA: ¿Qué pasa si no pago a tiempo? | Si la suscripción queda inactiva, el acceso se limita hasta regularizarla. Si pagas por transferencia, antes del fin del periodo se te recuerda pagar tu orden.
